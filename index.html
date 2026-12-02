@@ -1,579 +1,1398 @@
+html
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Feliz 8 Anos, Diego! - Com amor, Vovó Patrícia</title>
+  <title>Feliz 11 Anos, João Augusto! 🤟🎂</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Fredoka (divertida e amigável) & Plus Jakarta Sans (leitura limpa) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Fredoka"', 'cursive', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            royal: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              400: '#60a5fa',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#0a1f44',
+              950: '#040b1a',
+            },
+            cyanpop: '#38bdf8',
+            goldparty: '#facc15',
+          },
+          animation: {
+            'float-slow': 'floatSlow 5s ease-in-out infinite',
+            'float-fast': 'floatSlow 3.2s ease-in-out infinite',
+            'wiggle-hand': 'wiggleHand 2.2s ease-in-out infinite',
+            'pulse-glow': 'pulseGlow 2.5s infinite',
+            'marquee-ltr': 'marqueeLTR 34s linear infinite',
+          },
+          keyframes: {
+            floatSlow: {
+              '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+              '50%': { transform: 'translateY(-14px) rotate(2deg)' },
+            },
+            wiggleHand: {
+              '0%, 100%': { transform: 'rotate(-8deg) scale(1)' },
+              '50%': { transform: 'rotate(10deg) scale(1.07)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { boxShadow: '0 0 0 0 rgba(56, 189, 248, 0.45)' },
+              '50%': { boxShadow: '0 0 28px 8px rgba(56, 189, 248, 0.25)' },
+            },
+            marqueeLTR: {
+              '0%': { transform: 'translateX(-50%)' },
+              '100%': { transform: 'translateX(0%)' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+
   <style>
-    :root {
-      --azul-fundo: #061838;
-      --azul-medio: #0d3b8c;
-      --azul-claro: #2589ff;
-      --azul-brilho: #60c5ff;
-      --amarelo-lego: #ffd500;
-      --vermelho-lego: #e62e2d;
-      --verde-lego: #00a859;
-      --branco: #ffffff;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    }
-
-    body {
-      background: linear-gradient(180deg, #041129 0%, #0a2d6e 50%, #05183b 100%);
-      color: var(--branco);
+    html, body {
+      background-color: #040B1A !important;
+      background-image: radial-gradient(circle at top center, #0A1F44 0%, #081633 48%, #040B1A 100%) !important;
+      color: #FFFFFF !important;
       overflow-x: hidden;
       min-height: 100vh;
-      position: relative;
     }
 
-    /* ================= CENÁRIO DE BLOCOS (LEGO) EM CSS PURO ================= */
-    .cenario-lego {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      opacity: 0.22;
-      background-image: 
-        radial-gradient(circle at 25px 25px, rgba(255,255,255,0.35) 8px, transparent 9px),
-        radial-gradient(circle at 75px 25px, rgba(255,255,255,0.35) 8px, transparent 9px),
-        radial-gradient(circle at 25px 75px, rgba(255,255,255,0.35) 8px, transparent 9px),
-        radial-gradient(circle at 75px 75px, rgba(255,255,255,0.35) 8px, transparent 9px);
-      background-size: 100px 100px;
+    /* Padrão geométrico sutil estilo arena/festa azul escuro */
+    .bg-party-grid {
+      background-color: #040B1A;
+      background-image:
+        radial-gradient(rgba(56, 189, 248, 0.16) 1.5px, transparent 1.5px),
+        radial-gradient(rgba(250, 204, 21, 0.1) 1.5px, transparent 1.5px),
+        linear-gradient(180deg, #0A1F44 0%, #081633 50%, #040B1A 100%);
+      background-size: 36px 36px, 36px 36px, 100% 100%;
+      background-position: 0 0, 18px 18px, 0 0;
     }
 
-    .bloco-flutuante {
-      position: fixed;
-      border-radius: 8px;
-      z-index: 0;
-      pointer-events: none;
-      opacity: 0.28;
-      box-shadow: inset 0 -6px 0 rgba(0,0,0,0.3), 0 8px 16px rgba(0,0,0,0.4);
-      animation: flutuarBloco 7s ease-in-out infinite;
+    /* Cartão de vidro azul marinho profundo com alto contraste */
+    .glass-blue {
+      background: rgba(10, 25, 58, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(56, 189, 248, 0.35);
+      box-shadow: 0 18px 40px -12px rgba(2, 6, 23, 0.85);
     }
 
-    .bloco-flutuante::before,
-    .bloco-flutuante::after {
-      content: '';
-      position: absolute;
-      top: -8px;
-      width: 22%;
-      height: 8px;
-      background: inherit;
-      border-radius: 4px 4px 0 0;
-      filter: brightness(1.15);
-    }
-    .bloco-flutuante::before { left: 18%; }
-    .bloco-flutuante::after { right: 18%; }
-
-    .b1 { width: 90px; height: 45px; background: var(--azul-claro); top: 12%; left: 6%; animation-delay: 0s; }
-    .b2 { width: 110px; height: 50px; background: var(--amarelo-lego); top: 38%; right: 5%; animation-delay: 1.5s; }
-    .b3 { width: 80px; height: 42px; background: var(--verde-lego); bottom: 22%; left: 8%; animation-delay: 3s; }
-    .b4 { width: 100px; height: 48px; background: var(--vermelho-lego); bottom: 10%; right: 10%; animation-delay: 2s; }
-
-    @keyframes flutuarBloco {
-      0%, 100% { transform: translateY(0px) rotate(-3deg); }
-      50% { transform: translateY(-18px) rotate(3deg); }
-    }
-
-    /* ================= CANVAS DE CONFETES E BOLOS ================= */
-    #canvas-festa {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 2;
-    }
-
-    /* ================= CONTAINER PRINCIPAL ================= */
-    .container {
-      position: relative;
-      z-index: 3;
-      max-width: 780px;
-      margin: 0 auto;
-      padding: 32px 18px 80px;
-    }
-
-    /* ================= HERO / TOPO ================= */
-    .hero {
-      text-align: center;
-      background: rgba(13, 59, 140, 0.72);
-      backdrop-filter: blur(10px);
-      border: 3px solid var(--azul-brilho);
-      border-radius: 26px;
-      padding: 36px 22px;
-      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.45), 0 0 25px rgba(37, 137, 255, 0.35);
-      margin-bottom: 42px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .badge-idade {
-      display: inline-block;
-      background: linear-gradient(135deg, #ffd500, #ff9900);
-      color: #061838;
-      font-weight: 900;
-      font-size: 1rem;
-      padding: 8px 22px;
-      border-radius: 50px;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      box-shadow: 0 5px 15px rgba(255, 213, 0, 0.4);
-      margin-bottom: 16px;
-    }
-
-    .hero h1 {
-      font-size: clamp(2.1rem, 6vw, 3.3rem);
-      font-weight: 900;
-      line-height: 1.15;
-      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
-      margin-bottom: 10px;
-    }
-
-    .hero h1 span {
-      color: var(--amarelo-lego);
-    }
-
-    .subtitulo {
-      font-size: 1.15rem;
-      color: #d6ecff;
-      margin-bottom: 24px;
-    }
-
-    /* ================= LÍNGUA DE SOGRA ANIMADA ================= */
-    .palco-lingua {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 28px;
-      margin: 18px 0 24px;
-      height: 54px;
-    }
-
-    .lingua-sogra {
-      display: flex;
-      align-items: center;
-    }
-
-    .lingua-sogra.esquerda {
-      transform: scaleX(-1);
-    }
-
-    .bocal {
-      width: 24px;
-      height: 12px;
-      background: #ff3b3b;
-      border-radius: 4px;
-      z-index: 2;
-    }
-
-    .tira-papel {
-      height: 16px;
-      background: repeating-linear-gradient(
-        45deg,
-        #ffd500,
-        #ffd500 10px,
-        #2589ff 10px,
-        #2589ff 20px
-      );
-      border-radius: 0 12px 12px 0;
-      transform-origin: left center;
-      animation: soprarLingua 2.4s ease-in-out infinite;
-      box-shadow: 0 3px 8px rgba(0,0,0,0.3);
-    }
-
-    .lingua-sogra.esquerda .tira-papel {
-      animation-delay: 1.2s;
-    }
-
-    @keyframes soprarLingua {
-      0%, 100% { width: 14px; border-radius: 50%; transform: rotate(0deg); }
-      35% { width: 115px; border-radius: 0 10px 10px 0; transform: rotate(-4deg); }
-      55% { width: 115px; border-radius: 0 10px 10px 0; transform: rotate(4deg); }
-      80% { width: 14px; border-radius: 50%; transform: rotate(0deg); }
-    }
-
-    /* ================= BOTÃO DE ESTOURAR FESTA ================= */
-    .btn-festa {
-      background: linear-gradient(135deg, #2589ff, #0055cc);
-      color: #fff;
-      border: 2px solid #80d0ff;
-      padding: 14px 28px;
-      font-size: 1.05rem;
-      font-weight: 800;
-      border-radius: 50px;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(0, 85, 204, 0.5);
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .btn-festa:hover {
-      transform: scale(1.06);
-      box-shadow: 0 10px 26px rgba(96, 197, 255, 0.7);
-    }
-
-    .btn-festa:active {
-      transform: scale(0.96);
-    }
-
-    /* ================= CARDS DAS FOTOS (SCROLL REVEAL) ================= */
-    .galeria {
-      display: flex;
-      flex-direction: column;
-      gap: 36px;
-      margin-bottom: 48px;
-    }
-
-    .card-foto {
-      background: rgba(10, 42, 102, 0.82);
-      border: 2px solid rgba(96, 197, 255, 0.5);
-      border-radius: 24px;
-      padding: 18px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    /* Revelação suave na rolagem */
+    .reveal-card {
       opacity: 0;
-      transform: translateY(45px) scale(0.96);
+      transform: translateY(36px) scale(0.97);
       transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);
     }
-
-    .card-foto.visivel {
+    .reveal-card.is-visible {
       opacity: 1;
       transform: translateY(0) scale(1);
     }
 
-    .moldura-img {
-      width: 100%;
-      border-radius: 16px;
-      overflow: hidden;
-      background: #041129;
-      border: 3px solid var(--azul-claro);
-      position: relative;
+    /* Esteira horizontal da esquerda para a direita */
+    .marquee-wrapper:hover .marquee-track,
+    .marquee-track.paused {
+      animation-play-state: paused;
     }
 
-    .moldura-img img {
-      width: 100%;
-      max-height: 520px;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.5s ease;
+    /* Chama da vela animada */
+    @keyframes flicker {
+      0%, 100% { transform: scale(1) rotate(-2deg); opacity: 1; }
+      33% { transform: scale(1.08, 0.94) rotate(2deg); opacity: 0.95; }
+      66% { transform: scale(0.95, 1.07) rotate(-1deg); opacity: 1; }
+    }
+    .candle-flame {
+      transform-origin: bottom center;
+      animation: flicker 0.55s infinite alternate;
     }
 
-    .card-foto:hover .moldura-img img {
-      transform: scale(1.03);
+    /* Fumaça após apagar a vela */
+    @keyframes smokeRise {
+      0% { opacity: 0.85; transform: translateY(0) scale(0.7); }
+      100% { opacity: 0; transform: translateY(-38px) scale(1.8); }
+    }
+    .smoke-puff {
+      animation: smokeRise 1.6s ease-out forwards;
     }
 
-    .legenda-foto {
-      padding: 18px 8px 6px;
-      text-align: center;
+    /* Balões decorativos flutuantes */
+    .balloon-shape {
+      border-radius: 50% 50% 50% 50% / 42% 42% 58% 58%;
     }
 
-    .tag-momento {
-      display: inline-block;
-      background: rgba(37, 137, 255, 0.25);
-      color: var(--azul-brilho);
-      font-size: 0.82rem;
-      font-weight: 700;
-      padding: 4px 12px;
-      border-radius: 20px;
-      margin-bottom: 8px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
+    /* Scrollbar customizada para o chat */
+    .chat-scroll::-webkit-scrollbar {
+      width: 6px;
     }
-
-    .legenda-foto p {
-      font-size: 1.12rem;
-      line-height: 1.55;
-      color: #eef7ff;
-      font-weight: 500;
+    .chat-scroll::-webkit-scrollbar-track {
+      background: rgba(4, 11, 26, 0.6);
+      border-radius: 999px;
     }
-
-    /* ================= CARTA DA VOVÓ PATRÍCIA ================= */
-    .carta-vovo {
-      background: linear-gradient(145deg, #0e3f96, #072257);
-      border: 3px solid var(--amarelo-lego);
-      border-radius: 28px;
-      padding: 36px 26px;
-      text-align: center;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
-      position: relative;
-    }
-
-    .icone-bolo-topo {
-      font-size: 3.4rem;
-      margin-bottom: 10px;
-      display: inline-block;
-      animation: pularBolo 1.8s ease-in-out infinite;
-    }
-
-    @keyframes pularBolo {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-10px); }
-    }
-
-    .carta-vovo h2 {
-      font-size: 1.8rem;
-      color: var(--amarelo-lego);
-      margin-bottom: 18px;
-    }
-
-    .texto-carta {
-      font-size: 1.15rem;
-      line-height: 1.75;
-      color: #f0f8ff;
-      max-width: 620px;
-      margin: 0 auto 24px;
-    }
-
-    .texto-carta strong {
-      color: #80d0ff;
-    }
-
-    .assinatura {
-      font-size: 1.3rem;
-      font-weight: 800;
-      color: var(--amarelo-lego);
-      margin-top: 12px;
-    }
-
-    footer {
-      text-align: center;
-      margin-top: 38px;
-      font-size: 0.9rem;
-      color: #8bb8e8;
+    .chat-scroll::-webkit-scrollbar-thumb {
+      background: rgba(56, 189, 248, 0.55);
+      border-radius: 999px;
     }
   </style>
 </head>
-<body>
+<body class="font-sans bg-party-grid text-white antialiased selection:bg-cyan-400 selection:text-royal-950">
 
-  <!-- Cenário Estilo Blocos / Lego em CSS Puro -->
-  <div class="cenario-lego"></div>
-  <div class="bloco-flutuante b1"></div>
-  <div class="bloco-flutuante b2"></div>
-  <div class="bloco-flutuante b3"></div>
-  <div class="bloco-flutuante b4"></div>
+  <!-- Canvas de Confetes em Tela Cheia -->
+  <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
 
-  <!-- Canvas de Confetes, Bolos e Explosões -->
-  <canvas id="canvas-festa"></canvas>
-
-  <main class="container">
-    <!-- Cabeçalho Principal -->
-    <header class="hero">
-      <div class="badge-idade">🎂 Aniversário de 8 Anos 💙</div>
-      <h1>Parabéns, <span>Diego!</span></h1>
-      <p class="subtitulo">Hoje o dia é todo seu, meu netinho querido! Muitos anos de vida, saúde e felicidade!</p>
-
-      <!-- Línguas de Sogra Soprando -->
-      <div class="palco-lingua" aria-hidden="true">
-        <div class="lingua-sogra esquerda">
-          <div class="bocal"></div>
-          <div class="tira-papel"></div>
-        </div>
-        <div style="font-size: 2rem;">🥳</div>
-        <div class="lingua-sogra direita">
-          <div class="bocal"></div>
-          <div class="tira-papel"></div>
+  <!-- Barra Superior Flutuante com Indicador Visual em Libras -->
+  <header class="sticky top-3 z-40 px-3 sm:px-6 max-w-6xl mx-auto">
+    <nav class="glass-blue rounded-full px-4 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <span class="w-10 h-10 rounded-full bg-gradient-to-tr from-blue-600 to-cyan-400 flex items-center justify-center text-xl shadow-lg animate-wiggle-hand" title="Sinal de Carinho em Libras enviado por José Miguel">
+          🤟
+        </span>
+        <div>
+          <span class="font-display font-bold text-sm sm:text-base tracking-wide text-white block leading-tight">
+            JOÃO AUGUSTO • <span class="text-goldparty">11 ANOS</span>
+          </span>
+          <span class="text-[11px] text-cyan-300 font-semibold block">
+            Homenagem de José Miguel em Libras 💙
+          </span>
         </div>
       </div>
 
-      <button class="btn-festa" onclick="estourarConfetes(true)">
-        🎉 Estourar Mais Confetes e Bolos! 🎂
+      <div class="hidden md:flex items-center gap-2 text-xs font-semibold">
+        <a href="#libras-guia" class="px-3.5 py-2 rounded-full hover:bg-blue-500/30 text-white transition">🤟 Sinais em Libras</a>
+        <a href="#momentos-verticais" class="px-3.5 py-2 rounded-full hover:bg-blue-500/30 text-white transition">📸 Nossas Memórias</a>
+        <a href="#bolo-interativo" class="px-3.5 py-2 rounded-full hover:bg-blue-500/30 text-white transition">🎂 Apagar Velinha</a>
+        <a href="#arena-primos" class="px-4 py-2 rounded-full bg-gradient-to-r from-cyan-400 to-blue-600 text-royal-950 font-bold shadow-md hover:brightness-110 transition">🎮 Arena &amp; Chat</a>
+      </div>
+
+      <button onclick="dispararConfetes(110)" class="px-3.5 py-2 rounded-full bg-goldparty text-royal-950 font-display font-bold text-xs sm:text-sm shadow-md hover:scale-105 active:scale-95 transition flex items-center gap-1.5">
+        <span>🎉</span>
+        <span>Festa!</span>
       </button>
-    </header>
+    </nav>
+  </header>
 
-    <!-- Galeria de Fotos com Revelação ao Rolar -->
-    <section class="galeria">
-      <!-- 1ª FOTO: NENÉM (QUANDO NASCEU) -->
-      <article class="card-foto">
-        <div class="moldura-img">
-          <img src="https://i.ibb.co/Lhn76Bw5/IMG-20261201-WA0004.jpg" alt="Diego bebê quando nasceu" loading="lazy" />
-        </div>
-        <div class="legenda-foto">
-          <span class="tag-momento">👶 Quando Você Nasceu</span>
-          <p>"Foi essa criança linda que chegou ao mundo e encheu a vida da vovó de luz desde o primeiro dia!"</p>
-        </div>
-      </article>
+  <!-- HERO SECTION: Boas-vindas com Mascote Sinalizando e Balões -->
+  <section class="relative pt-10 pb-16 sm:pt-16 sm:pb-24 px-4 overflow-hidden">
+    <!-- Balões Flutuantes Decorativos -->
+    <div class="hidden sm:block absolute top-14 left-6 w-14 h-16 bg-gradient-to-b from-cyan-400 to-blue-700 balloon-shape opacity-85 animate-float-slow shadow-xl">
+      <div class="w-0.5 h-12 bg-cyan-200/50 mx-auto mt-16"></div>
+    </div>
+    <div class="hidden sm:block absolute top-28 right-8 w-12 h-14 bg-gradient-to-b from-amber-300 to-amber-500 balloon-shape opacity-90 animate-float-fast shadow-xl">
+      <div class="w-0.5 h-10 bg-amber-200/50 mx-auto mt-14"></div>
+    </div>
+    <div class="hidden lg:block absolute bottom-12 left-16 w-11 h-14 bg-gradient-to-b from-blue-500 to-indigo-800 balloon-shape opacity-80 animate-float-fast"></div>
 
-      <!-- 2ª FOTO: ANTIGA 1ª -->
-      <article class="card-foto">
-        <div class="moldura-img">
-          <img src="https://i.ibb.co/Zz8SpD77/IMG-20261201-WA0003.jpg" alt="Diego sorrindo" loading="lazy" />
+    <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <!-- Texto Principal -->
+      <div class="lg:col-span-7 text-center lg:text-left space-y-5">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0B1D3F] border border-cyan-400/50 text-cyan-300 text-xs sm:text-sm font-bold tracking-wide shadow">
+          <span>🤟 DE JOSÉ MIGUEL PARA JOÃO AUGUSTO</span>
         </div>
-        <div class="legenda-foto">
-          <span class="tag-momento">💙 Meu Orgulho</span>
-          <p>"Meu netinho querido, o seu sorriso ilumina os meus dias e enche o coração da vovó de alegria!"</p>
-        </div>
-      </article>
 
-      <!-- 3ª FOTO -->
-      <article class="card-foto">
-        <div class="moldura-img">
-          <img src="https://i.ibb.co/wZQbdDf5/IMG-20261201-WA0012.jpg" alt="Diego se divertindo" loading="lazy" />
-        </div>
-        <div class="legenda-foto">
-          <span class="tag-momento">🧱 Mundo de Aventuras</span>
-          <p>"Que você continue construindo sonhos lindos, brincando, descobrindo o mundo e sendo esse menino tão especial!"</p>
-        </div>
-      </article>
+        <h1 class="font-display text-4xl sm:text-6xl font-bold leading-tight text-white">
+          Parabéns pelos seus
+          <span class="block text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-sky-200 to-goldparty drop-shadow">
+            11 ANOS, JOÃO AUGUSTO! 🎂
+          </span>
+        </h1>
 
-      <!-- 4ª FOTO -->
-      <article class="card-foto">
-        <div class="moldura-img">
-          <img src="https://i.ibb.co/0VfRQjMW/IMG-20261201-WA0018.jpg" alt="Carinho entre avó e neto" loading="lazy" />
-        </div>
-        <div class="legenda-foto">
-          <span class="tag-momento">🤗 Sempre Juntos</span>
-          <p>"Saiba que em todos os passos da sua vida, a vovó sempre estará segurando a sua mão para cuidar e proteger você."</p>
-        </div>
-      </article>
+        <p class="text-slate-100 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+          Hoje o dia é todo seu, primo! Eu, <strong class="text-cyan-300">José Miguel</strong>, preparei essa página azul especial com sinais em <strong class="text-cyan-300">Libras</strong>, nossas melhores fotos e uma arena no final pra gente jogar <strong class="text-goldparty">Jogo da Velha ao vivo</strong> e conversar!
+        </p>
 
-      <!-- 5ª FOTO -->
-      <article class="card-foto">
-        <div class="moldura-img">
-          <img src="https://i.ibb.co/1fNWYVM4/IMG-20261201-WA0017.jpg" alt="Comemoração dos 8 anos do Diego" loading="lazy" />
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+          <a href="#bolo-interativo" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-cyan-400 via-blue-500 to-blue-700 text-white font-display font-bold text-base shadow-lg shadow-blue-900/70 hover:scale-105 active:scale-95 transition flex items-center gap-2">
+            <span>🕯️</span>
+            <span>Assoprar a Velinha</span>
+          </a>
+          <a href="#arena-primos" class="px-6 py-3.5 rounded-2xl glass-blue hover:bg-blue-900/80 text-cyan-200 font-display font-bold text-base transition flex items-center gap-2">
+            <span>🎮</span>
+            <span>Ir para o Jogo da Velha</span>
+          </a>
         </div>
-        <div class="legenda-foto">
-          <span class="tag-momento">🎂 8 Anos de Vida</span>
-          <p>"Parabéns pelo seu aniversário de 8 anos, Diego! Que Papai do Céu te abençoe hoje e sempre, meu amor!"</p>
-        </div>
-      </article>
-    </section>
+      </div>
 
-    <!-- Mensagem Final da Vovó Patrícia -->
-    <section class="carta-vovo">
-      <div class="icone-bolo-topo">🎂</div>
-      <h2>Uma Mensagem da Vovó Patrícia</h2>
-      <p class="texto-carta">
-        Meu netinho <strong>Diego</strong>, hoje é o seu aniversário de <strong>8 anos</strong> e eu só quero agradecer a Deus pela sua vida. 
-        A vovó ama você mais que tudo nesse mundo! Eu me dedico de corpo e alma a você, porque cuidar de você, ver você bem e feliz é a maior missão e a maior alegria do meu coração. 
-        <br><br>
-        Conte sempre comigo para tudo. Muitos anos de vida, muita saúde, paz e amor!
+      <!-- Mascote Cartoon Interativo em Libras (SVG Animado) -->
+      <div class="lg:col-span-5 flex flex-col items-center">
+        <div class="relative glass-blue rounded-3xl p-6 w-full max-w-sm text-center animate-pulse-glow">
+          <!-- Balão de Fala Visual -->
+          <div id="mascot-speech" class="mb-3 px-4 py-2.5 rounded-2xl bg-[#040B1A] border border-cyan-400/50 text-white font-display font-bold text-sm sm:text-base shadow-md relative">
+            "🤟 Feliz 11 Anos, João Augusto! Do seu primo José Miguel!"
+            <div class="w-3.5 h-3.5 bg-[#040B1A] border-r border-b border-cyan-400/50 rotate-45 absolute -bottom-1.5 left-1/2 -translate-x-1/2"></div>
+          </div>
+
+          <!-- Ilustração Vetorial do Guia Azul Sinalizando -->
+          <div class="w-48 h-48 mx-auto relative flex items-center justify-center">
+            <svg viewBox="0 0 220 220" class="w-full h-full drop-shadow-xl" aria-label="Mascote fazendo sinal de carinho e parabéns em Libras">
+              <!-- Aura circular -->
+              <circle cx="110" cy="110" r="95" fill="url(#auraGrad)" opacity="0.35" />
+              <defs>
+                <radialGradient id="auraGrad">
+                  <stop offset="0%" stop-color="#38bdf8" />
+                  <stop offset="100%" stop-color="#1e3a8a" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="shirtGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#2563eb" />
+                  <stop offset="100%" stop-color="#06b6d4" />
+                </linearGradient>
+              </defs>
+
+              <!-- Camiseta azul estilo camisa 10 / festa -->
+              <path d="M55 195 C55 152, 165 152, 165 195 Z" fill="url(#shirtGrad)" />
+              <text x="110" y="184" text-anchor="middle" fill="#ffd166" font-family="Fredoka, sans-serif" font-weight="700" font-size="18">11</text>
+
+              <!-- Cabeça expressiva -->
+              <circle cx="110" cy="96" r="42" fill="#ffedd5" />
+              <!-- Cabelo estilizado -->
+              <path d="M68 92 C66 56, 154 56, 152 92 C146 72, 125 68, 110 72 C92 68, 75 74, 68 92 Z" fill="#1e293b" />
+              <!-- Boné azul virado estilo skatista/craque -->
+              <path d="M72 78 C75 52, 145 52, 148 78 Z" fill="#0284c7" />
+              <rect x="64" y="74" width="38" height="7" rx="3.5" fill="#ffd166" />
+
+              <!-- Olhos brilhantes e expressivos (comunicação visual!) -->
+              <circle cx="95" cy="96" r="5" fill="#0f172a" />
+              <circle cx="97" cy="94" r="1.8" fill="#ffffff" />
+              <circle cx="125" cy="96" r="5" fill="#0f172a" />
+              <circle cx="127" cy="94" r="1.8" fill="#ffffff" />
+
+              <!-- Sobrancelhas alegres -->
+              <path d="M87 87 Q95 82 103 87" stroke="#1e293b" stroke-width="3" fill="none" stroke-linecap="round" />
+              <path d="M117 87 Q125 82 133 87" stroke="#1e293b" stroke-width="3" fill="none" stroke-linecap="round" />
+
+              <!-- Sorriso largo -->
+              <path d="M96 112 Q110 126 124 112" stroke="#0f172a" stroke-width="3.5" fill="none" stroke-linecap="round" />
+
+              <!-- Mão Direita fazendo o sinal 🤟 (ILY - Eu Te Amo em Libras) animada -->
+              <g id="mascot-hand-right" class="origin-[165px_145px] animate-wiggle-hand">
+                <!-- Palma -->
+                <rect x="152" y="122" width="26" height="28" rx="10" fill="#ffedd5" stroke="#fbbf24" stroke-width="2" />
+                <!-- Polegar aberto -->
+                <rect x="139" y="128" width="16" height="8" rx="4" transform="rotate(-25 139 128)" fill="#ffedd5" stroke="#fbbf24" stroke-width="1.5" />
+                <!-- Indicador levantado -->
+                <rect x="154" y="100" width="7" height="25" rx="3.5" fill="#ffedd5" stroke="#fbbf24" stroke-width="1.5" />
+                <!-- Dedos médios dobrados -->
+                <rect x="162" y="117" width="6" height="12" rx="3" fill="#fed7aa" />
+                <rect x="168" y="117" width="6" height="12" rx="3" fill="#fed7aa" />
+                <!-- Mindinho levantado -->
+                <rect x="174" y="103" width="6.5" height="23" rx="3.2" fill="#ffedd5" stroke="#fbbf24" stroke-width="1.5" />
+                <!-- Ondas visuais de movimento -->
+                <path d="M185 104 Q193 112 185 120" stroke="#38bdf8" stroke-width="2.5" fill="none" stroke-linecap="round" />
+              </g>
+
+              <!-- Mão Esquerda acenando/aplaudindo em Libras -->
+              <g class="origin-[55px_145px] animate-wiggle-hand" style="animation-delay: 0.4s;">
+                <rect x="40" y="122" width="26" height="28" rx="10" fill="#ffedd5" stroke="#38bdf8" stroke-width="2" />
+                <rect x="42" y="103" width="6" height="22" rx="3" fill="#ffedd5" />
+                <rect x="49" y="99" width="6" height="25" rx="3" fill="#ffedd5" />
+                <rect x="56" y="101" width="6" height="23" rx="3" fill="#ffedd5" />
+                <path d="M33 104 Q25 112 33 120" stroke="#ffd166" stroke-width="2.5" fill="none" stroke-linecap="round" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- Botões para o Mascote Sinalizar Frases -->
+          <div class="grid grid-cols-2 gap-2 mt-2">
+            <button onclick="trocarFalaMascote('🤟 Sinal de TE ADORO em Libras! Tamo junto, João Augusto!')" class="px-3 py-2 rounded-xl bg-blue-700/80 hover:bg-blue-600 text-xs font-bold text-white transition">
+              🤟 Te Adoro, Primo
+            </button>
+            <button onclick="trocarFalaMascote('🙌 Mãos girando no ar = PARABÉNS pelos 11 anos em Libras!')" class="px-3 py-2 rounded-xl bg-cyan-500/25 hover:bg-cyan-500/40 border border-cyan-400/40 text-xs font-bold text-cyan-200 transition">
+              🙌 Parabéns!
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO 1: MINI DICIONÁRIO VISUAL DE LIBRAS DE JOSÉ MIGUEL PARA JOÃO AUGUSTO -->
+  <section id="libras-guia" class="py-12 px-4 max-w-6xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="px-3.5 py-1 rounded-full bg-[#0B1D3F] border border-cyan-400/40 text-cyan-300 text-xs font-extrabold uppercase tracking-wider">
+        Libras • De José Miguel para João Augusto
+      </span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">
+        Sinais de Aniversário em <span class="text-cyan-300">Libras</span> 🤟
+      </h2>
+      <p class="text-slate-200 text-sm sm:text-base mt-2">
+        Toque em cada cartão para ver como José Miguel sinaliza com as mãos para comemorar seus 11 anos!
       </p>
-      <div class="assinatura">Com todo o meu amor, Vovó Patrícia 💙🎈</div>
-    </section>
+    </div>
 
-    <footer>
-      Aniversário de 8 anos do Diego — Feito com amor para celebrar sua vida 🎉
-    </footer>
-  </main>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <!-- Card Libras 1: PARABÉNS -->
+      <div onclick="ativarCardLibras(this, '🙌 Parabéns em Libras: levante as duas mãos abertas e gire os punhos com alegria para o João Augusto!')" class="cursor-pointer glass-blue rounded-3xl p-5 hover:-translate-y-1.5 transition duration-300 border-cyan-400/35 group">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center mb-4 shadow-lg group-hover:scale-110 transition">
+          <!-- SVG Mãos girando (Aplauso visual em Libras) -->
+          <svg viewBox="0 0 64 64" class="w-11 h-11">
+            <path d="M18 42 V22 a3 3 0 0 1 6 0 v12 M24 34 V18 a3 3 0 0 1 6 0 v16 M30 34 V20 a3 3 0 0 1 6 0 v16 M36 36 V24 a3 3 0 0 1 6 0 v18 c0 8-6 12-13 12 h-4 c-5 0-9-4-9-9 v-5" fill="#fff" stroke="#0a1f44" stroke-width="2" stroke-linecap="round"/>
+            <path d="M12 16 Q8 22 12 28" stroke="#facc15" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M48 16 Q52 22 48 28" stroke="#facc15" stroke-width="3" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3 class="font-display text-xl font-bold text-white">Parabéns!</h3>
+        <p class="text-xs text-cyan-300 font-semibold mt-0.5">Aplauso visual no ar</p>
+        <p class="text-sm text-slate-200 mt-2 leading-relaxed">
+          Mãos abertas para cima girando os punhos bem rápido, mostrando muita felicidade!
+        </p>
+      </div>
 
-  <script>
-    const canvas = document.getElementById('canvas-festa');
-    const ctx = canvas.getContext('2d');
-    let largura, altura;
+      <!-- Card Libras 2: 11 ANOS -->
+      <div onclick="ativarCardLibras(this, '☝️☝️ Número 11 em Libras: levante os dois dedos indicadores lado a lado celebrando os 11 anos de João Augusto!')" class="cursor-pointer glass-blue rounded-3xl p-5 hover:-translate-y-1.5 transition duration-300 border-amber-400/35 group">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center mb-4 shadow-lg group-hover:scale-110 transition">
+          <!-- SVG Dois Indicadores (11) -->
+          <svg viewBox="0 0 64 64" class="w-11 h-11">
+            <rect x="18" y="14" width="8" height="26" rx="4" fill="#fff" stroke="#0a1f44" stroke-width="2"/>
+            <rect x="14" y="34" width="16" height="16" rx="6" fill="#fff" stroke="#0a1f44" stroke-width="2"/>
+            <rect x="38" y="14" width="8" height="26" rx="4" fill="#fff" stroke="#0a1f44" stroke-width="2"/>
+            <rect x="34" y="34" width="16" height="16" rx="6" fill="#fff" stroke="#0a1f44" stroke-width="2"/>
+          </svg>
+        </div>
+        <h3 class="font-display text-xl font-bold text-goldparty">11 Anos</h3>
+        <p class="text-xs text-amber-200 font-semibold mt-0.5">Número 1 + 1 em Libras</p>
+        <p class="text-sm text-slate-200 mt-2 leading-relaxed">
+          Dois indicadores apontando para cima mostrando que João Augusto chegou aos 11 anos!
+        </p>
+      </div>
 
-    function redimensionar() {
-      largura = canvas.width = window.innerWidth;
-      altura = canvas.height = window.innerHeight;
+      <!-- Card Libras 3: PRIMO / PARCEIRO -->
+      <div onclick="ativarCardLibras(this, '🤝 Primos em Libras: mãos unidas mostrando a parceria de José Miguel e João Augusto!')" class="cursor-pointer glass-blue rounded-3xl p-5 hover:-translate-y-1.5 transition duration-300 border-blue-400/35 group">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-700 flex items-center justify-center mb-4 shadow-lg group-hover:scale-110 transition">
+          <!-- SVG Conexão / Parceria -->
+          <svg viewBox="0 0 64 64" class="w-11 h-11">
+            <path d="M16 34 C16 24, 30 24, 30 34 L30 42 C30 48, 16 48, 16 42 Z" fill="#fff" stroke="#0a1f44" stroke-width="2"/>
+            <path d="M34 26 C34 16, 48 16, 48 26 L48 34 C48 40, 34 40, 34 34 Z" fill="#93c5fd" stroke="#0a1f44" stroke-width="2"/>
+            <path d="M24 32 L40 32" stroke="#facc15" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3 class="font-display text-xl font-bold text-white">Primos Parceiros</h3>
+        <p class="text-xs text-cyan-300 font-semibold mt-0.5">José Miguel &amp; João Augusto</p>
+        <p class="text-sm text-slate-200 mt-2 leading-relaxed">
+          Mãos conectadas que representam nossa amizade, risadas e parceria de sempre!
+        </p>
+      </div>
+
+      <!-- Card Libras 4: EU TE AMO (ILY) -->
+      <div onclick="ativarCardLibras(this, '🤟 Sinal ILY (Te Adoro / Carinho): polegar, indicador e mindinho levantados juntos!')" class="cursor-pointer glass-blue rounded-3xl p-5 hover:-translate-y-1.5 transition duration-300 border-cyan-400/35 group">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-sky-400 to-blue-700 flex items-center justify-center mb-4 shadow-lg group-hover:scale-110 transition">
+          <!-- SVG Sinal 🤟 -->
+          <svg viewBox="0 0 64 64" class="w-11 h-11">
+            <rect x="22" y="30" width="22" height="22" rx="8" fill="#fff" stroke="#0a1f44" stroke-width="2"/>
+            <rect x="12" y="34" width="13" height="7" rx="3.5" transform="rotate(-25 12 34)" fill="#fff" stroke="#0a1f44" stroke-width="2"/>
+            <rect x="23" y="13" width="6.5" height="20" rx="3.2" fill="#fff" stroke="#0a1f44" stroke-width="2"/>
+            <rect x="38" y="15" width="6" height="18" rx="3" fill="#fff" stroke="#0a1f44" stroke-width="2"/>
+            <rect x="30" y="26" width="8" height="9" rx="3" fill="#dbeafe" stroke="#0a1f44" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <h3 class="font-display text-xl font-bold text-white">Carinho (🤟)</h3>
+        <p class="text-xs text-cyan-300 font-semibold mt-0.5">Sinal especial em Libras</p>
+        <p class="text-sm text-slate-200 mt-2 leading-relaxed">
+          Polegar, indicador e mindinho levantados: o sinal mais especial de carinho de primo!
+        </p>
+      </div>
+    </div>
+
+    <!-- Banner dinâmico de feedback quando clica nos sinais -->
+    <div id="libras-feedback-banner" class="mt-5 glass-blue rounded-2xl px-5 py-3.5 text-center text-sm sm:text-base text-cyan-200 font-semibold border-cyan-400/45">
+      💡 Dica: Toque em qualquer cartão acima para ver o significado do sinal em Libras!
+    </div>
+  </section>
+
+  <!-- SEÇÃO 2: AS 3 FOTOS DESCENDO COM ROLAGEM SUAVE & TEXTOS DE PRIMO PARA PRIMO -->
+  <section id="momentos-verticais" class="py-14 px-4 max-w-5xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span class="px-3.5 py-1 rounded-full bg-[#0B1D3F] border border-blue-400/40 text-cyan-300 text-xs font-extrabold uppercase tracking-wider">
+        Nossa História • De José Miguel para João Augusto
+      </span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">
+        3 Momentos Que Mostram Como Você É <span class="text-goldparty">Incrível</span> ⭐
+      </h2>
+      <p class="text-slate-200 text-sm sm:text-base mt-2">
+        Role para baixo e veja cada lembrança aparecer com uma mensagem especial feita pra você!
+      </p>
+    </div>
+
+    <div class="space-y-12 sm:space-y-16 relative">
+      <!-- Linha vertical conectora no desktop -->
+      <div class="hidden md:block absolute left-1/2 top-6 bottom-6 w-1 bg-gradient-to-b from-cyan-400 via-blue-500 to-goldparty -translate-x-1/2 rounded-full opacity-50"></div>
+
+      <!-- FOTO VERTICAL 1: JOÃO AUGUSTO (ANIVERSARIANTE) -->
+      <article class="reveal-card grid grid-cols-1 md:grid-cols-12 gap-6 items-center relative">
+        <div class="md:col-span-6">
+          <div class="glass-blue p-3 rounded-3xl shadow-2xl transform md:-rotate-1 hover:rotate-0 transition duration-500">
+            <div class="relative overflow-hidden rounded-2xl aspect-[4/3] bg-royal-900">
+              <img
+                src="https://i.ibb.co/JF51qPZS/IMG-20261202-WA0032.jpg"
+                alt="João Augusto comemorando 11 anos"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x600/0A1F44/ffffff?text=Parab%C3%A9ns+Jo%C3%A3o+Augusto+%F0%9F%8E%82';"
+                class="w-full h-full object-cover hover:scale-105 transition duration-700 cursor-pointer"
+                onclick="abrirModalFoto(this.src, '#ParabénsJoãoAugusto 🎂🎉')"
+              />
+              <span class="absolute top-3 left-3 px-3.5 py-1.5 rounded-full bg-[#040B1A]/90 border border-cyan-400/40 backdrop-blur text-cyan-300 text-xs font-bold shadow">
+                #ParabénsJoãoAugusto 🎂🎉
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="md:col-span-6 md:pl-6">
+          <div class="glass-blue rounded-3xl p-6 sm:p-7 border-l-4 border-l-cyan-400">
+            <div class="flex items-center gap-2 text-cyan-300 font-display font-bold text-sm mb-2">
+              <span>🤟</span>
+              <span>SINAL DE ORGULHO E ALEGRIA</span>
+            </div>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mb-3">
+              11 Anos de Muita Energia e Sorrisos!
+            </h3>
+            <p class="text-slate-100 text-sm sm:text-base leading-relaxed">
+              Ver você crescendo e completando <strong class="text-goldparty">11 anos</strong>, João Augusto, é motivo de muita festa! Você tem um coração gigante, um jeito único e sempre deixa todo mundo ao redor mais feliz.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- FOTO VERTICAL 2: OS DOIS PRIMOS JUNTOS (ANTIGA FOTO 3 -> DUPLA IMBATÍVEL) -->
+      <article class="reveal-card grid grid-cols-1 md:grid-cols-12 gap-6 items-center relative">
+        <div class="md:col-span-6 md:order-2">
+          <div class="glass-blue p-3 rounded-3xl shadow-2xl transform md:rotate-1 hover:rotate-0 transition duration-500">
+            <div class="relative overflow-hidden rounded-2xl aspect-[4/3] bg-royal-900">
+              <img
+                src="https://i.ibb.co/6JH7rm3K/IMG-20261202-WA0033.jpg"
+                alt="João Augusto e José Miguel sorrindo juntos"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x600/133B82/ffffff?text=Dupla+Imbat%C3%ADvel+%F0%9F%92%99';"
+                class="w-full h-full object-cover hover:scale-105 transition duration-700 cursor-pointer"
+                onclick="abrirModalFoto(this.src, '#DuplaImbatível 🎉🥳')"
+              />
+              <span class="absolute top-3 left-3 px-3.5 py-1.5 rounded-full bg-[#040B1A]/90 border border-amber-400/40 backdrop-blur text-goldparty text-xs font-bold shadow">
+                #DuplaImbatível 🎉🥳
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="md:col-span-6 md:order-1 md:pr-6">
+          <div class="glass-blue rounded-3xl p-6 sm:p-7 border-l-4 border-l-goldparty">
+            <div class="flex items-center gap-2 text-goldparty font-display font-bold text-sm mb-2">
+              <span>🙌</span>
+              <span>CONEXÃO DE PRIMOS</span>
+            </div>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mb-3">
+              Nossa Amizade Fala Mais Alto!
+            </h3>
+            <p class="text-slate-100 text-sm sm:text-base leading-relaxed">
+              Quando a gente está junto, a diversão é garantida! Entre risadas, brincadeiras e sinais em Libras, a gente se entende no olhar. Obrigado por ser esse primo tão parceiro, João Augusto — assinado, <strong class="text-cyan-300">José Miguel</strong>!
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- FOTO VERTICAL 3: SEGURANDO O PEIXÃO (ANTIGA FOTO 10 -> ESPÍRITO DE AVENTUREIRO) -->
+      <article class="reveal-card grid grid-cols-1 md:grid-cols-12 gap-6 items-center relative">
+        <div class="md:col-span-6">
+          <div class="glass-blue p-3 rounded-3xl shadow-2xl transform md:-rotate-1 hover:rotate-0 transition duration-500">
+            <div class="relative overflow-hidden rounded-2xl aspect-[4/3] bg-royal-900">
+              <img
+                src="https://i.ibb.co/RGh37F8g/IMG-20261202-WA0043.jpg"
+                alt="João Augusto segurando um peixão com espírito de aventureiro"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x600/0A1F44/ffffff?text=Esp%C3%ADrito+de+Aventureiro+%F0%9F%8F%86';"
+                class="w-full h-full object-cover hover:scale-105 transition duration-700 cursor-pointer"
+                onclick="abrirModalFoto(this.src, '#EspíritoDeAventureiro 🏆🎈')"
+              />
+              <span class="absolute top-3 left-3 px-3.5 py-1.5 rounded-full bg-[#040B1A]/90 border border-cyan-400/40 backdrop-blur text-cyan-300 text-xs font-bold shadow">
+                #EspíritoDeAventureiro 🏆🎈
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="md:col-span-6 md:pl-6">
+          <div class="glass-blue rounded-3xl p-6 sm:p-7 border-l-4 border-l-blue-400">
+            <div class="flex items-center gap-2 text-cyan-300 font-display font-bold text-sm mb-2">
+              <span>🏆</span>
+              <span>ESPÍRITO DE AVENTUREIRO</span>
+            </div>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mb-3">
+              Um Ano Cheio de Conquistas e Grandes Aventuras!
+            </h3>
+            <p class="text-slate-100 text-sm sm:text-base leading-relaxed">
+              Desejo que seus <strong class="text-goldparty">11 anos</strong> venham com muita saúde, aventuras incríveis, jogos emocionantes e vitórias gigantes como essa! Conte comigo em todos os momentos, primo!
+            </p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SEÇÃO 3: GALERIA HORIZONTAL DESLIZANDO DA ESQUERDA PARA A DIREITA (AS OUTRAS 7 FOTOS SEM NUMERAÇÃO) -->
+  <section class="py-14 overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div>
+        <span class="px-3.5 py-1 rounded-full bg-[#0B1D3F] border border-amber-400/40 text-goldparty text-xs font-extrabold uppercase tracking-wider">
+          Desfile de Memórias • Galeria dos Primos
+        </span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">
+          Nossa Galeria em Movimento ➡️
+        </h2>
+        <p class="text-slate-200 text-sm sm:text-base mt-1">
+          Toque em qualquer foto para ampliar ou pause o movimento quando quiser!
+        </p>
+      </div>
+
+      <button id="btn-toggle-marquee" onclick="alternarEsteira()" class="self-start sm:self-auto px-4 py-2.5 rounded-xl glass-blue hover:bg-blue-900/80 text-xs sm:text-sm font-bold text-cyan-200 flex items-center gap-2 transition">
+        <span id="marquee-icon">⏸️</span>
+        <span id="marquee-text">Pausar Desfile</span>
+      </button>
+    </div>
+
+    <!-- Esteira Infinita Deslizando da Esquerda para a Direita (LTR) -->
+    <div class="marquee-wrapper relative w-full py-4">
+      <!-- Gradientes laterais escuros para suavizar entrada/saída sem faixas brancas -->
+      <div class="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-24 bg-gradient-to-r from-[#040B1A] to-transparent z-10"></div>
+      <div class="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-24 bg-gradient-to-l from-[#040B1A] to-transparent z-10"></div>
+
+      <div id="marquee-track" class="marquee-track flex w-max gap-5 animate-marquee-ltr">
+        <!-- O JavaScript preenche os 2 conjuntos idênticos das 7 fotos sem numeração -->
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO 4: BOLO DE ANIVERSÁRIO INTERATIVO PARA JOÃO AUGUSTO -->
+  <section id="bolo-interativo" class="py-14 px-4 max-w-4xl mx-auto">
+    <div class="glass-blue rounded-[2rem] p-6 sm:p-10 text-center relative overflow-hidden border-2 border-cyan-400/45">
+      <span class="px-4 py-1.5 rounded-full bg-[#040B1A] border border-amber-400/40 text-goldparty text-xs font-extrabold uppercase tracking-wider">
+        Hora do Pedido de João Augusto! ✨
+      </span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-3">
+        Faça um Pedido e Apague a Velinha de <span class="text-cyan-300">11 Anos</span>!
+      </h2>
+      <p id="cake-instruction" class="text-slate-200 text-sm sm:text-base mt-2 max-w-xl mx-auto">
+        Toque no botão abaixo (ou clique direto na chama da vela) para assoprar e comemorar com José Miguel!
+      </p>
+
+      <!-- Ilustração SVG Interativa do Bolo Azul de 11 Anos -->
+      <div class="my-8 flex justify-center">
+        <div onclick="apagarVela()" class="cursor-pointer group relative w-64 sm:w-72 select-none" title="Clique para apagar a vela!">
+          <svg viewBox="0 0 280 250" class="w-full h-auto drop-shadow-2xl">
+            <!-- Prato dourado -->
+            <ellipse cx="140" cy="222" rx="118" ry="16" fill="#ffd166" />
+            <ellipse cx="140" cy="219" rx="108" ry="12" fill="#fde68a" />
+
+            <!-- Base do Bolo (Azul Royal) -->
+            <rect x="48" y="152" width="184" height="65" rx="18" fill="#1d4ed8" />
+            <rect x="48" y="152" width="184" height="18" rx="9" fill="#38bdf8" />
+            <!-- Detalhes de confeitos -->
+            <circle cx="76" cy="188" r="5" fill="#ffd166" />
+            <circle cx="110" cy="195" r="5" fill="#7dd3fc" />
+            <circle cx="140" cy="185" r="5" fill="#ffffff" />
+            <circle cx="172" cy="195" r="5" fill="#ffd166" />
+            <circle cx="204" cy="188" r="5" fill="#7dd3fc" />
+
+            <!-- Andar Superior do Bolo (Azul Celeste) -->
+            <rect x="74" y="102" width="132" height="54" rx="15" fill="#0284c7" />
+            <!-- Cobertura escorrendo -->
+            <path d="M74 114 Q86 132 98 116 Q110 134 122 116 Q134 132 146 116 Q158 134 170 116 Q182 132 194 116 Q202 125 206 114 L206 104 Q206 98 196 98 L84 98 Q74 98 74 104 Z" fill="#e0f2fe" />
+
+            <!-- Plaquinha "11" no centro do bolo -->
+            <rect x="118" y="124" width="44" height="24" rx="8" fill="#0f172a" stroke="#ffd166" stroke-width="2" />
+            <text x="140" y="141" text-anchor="middle" fill="#ffd166" font-family="Fredoka, sans-serif" font-weight="700" font-size="16">11</text>
+
+            <!-- Vela listrada azul e dourada -->
+            <rect x="133" y="54" width="14" height="44" rx="5" fill="#ffffff" stroke="#38bdf8" stroke-width="2" />
+            <path d="M133 65 L147 72 M133 77 L147 84 M133 89 L147 96" stroke="#2563eb" stroke-width="3.5" />
+
+            <!-- Pavio -->
+            <line x1="140" y1="54" x2="140" y2="46" stroke="#1e293b" stroke-width="3" stroke-linecap="round" />
+
+            <!-- Chama da Vela (visível enquanto acesa) -->
+            <g id="candle-flame-group" class="candle-flame">
+              <ellipse cx="140" cy="31" rx="14" ry="20" fill="#f59e0b" opacity="0.35" />
+              <path d="M140 12 C151 26, 151 42, 140 46 C129 42, 129 26, 140 12 Z" fill="#fbbf24" />
+              <path d="M140 21 C146 30, 146 40, 140 43 C134 40, 134 30, 140 21 Z" fill="#fef08a" />
+            </g>
+
+            <!-- Fumaça (aparece ao apagar) -->
+            <g id="candle-smoke-group" class="hidden">
+              <circle cx="140" cy="38" r="5" fill="#cbd5e1" class="smoke-puff" />
+              <circle cx="135" cy="28" r="7" fill="#e2e8f0" class="smoke-puff" style="animation-delay: 0.2s;" />
+              <circle cx="145" cy="20" r="8" fill="#f8fafc" class="smoke-puff" style="animation-delay: 0.4s;" />
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Controles do Bolo -->
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <button id="btn-blow-candle" onclick="apagarVela()" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 text-royal-950 font-display font-bold text-base shadow-lg hover:scale-105 active:scale-95 transition flex items-center gap-2">
+          <span>🌬️</span>
+          <span>Assoprar Velinha!</span>
+        </button>
+
+        <button id="btn-relight-candle" onclick="acenderVela()" class="hidden px-5 py-3.5 rounded-2xl glass-blue hover:bg-blue-700/60 text-cyan-200 font-display font-bold text-sm transition flex items-center gap-2">
+          <span>🔥</span>
+          <span>Acender de Novo</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO 5: ARENA DOS PRIMOS (JOGO DA VELHA + CHAT AO VIVO SINCRONIZADO) -->
+  <section id="arena-primos" class="py-14 px-4 max-w-6xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-8">
+      <span class="px-4 py-1 rounded-full bg-[#0B1D3F] border border-cyan-400/40 text-cyan-300 text-xs font-extrabold uppercase tracking-wider">
+        Interação ao Vivo • João Augusto &amp; José Miguel
+      </span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">
+        Arena dos Primos: Jogo da Velha &amp; Chat 🎮
+      </h2>
+      <p class="text-slate-200 text-sm sm:text-base mt-2">
+        Escolha quem está jogando agora! Se João Augusto e José Miguel abrirem este mesmo link ao mesmo tempo, jogam e conversam ao vivo!
+      </p>
+    </div>
+
+    <!-- Seletor de Identidade Rápida (Sem precisar de cadastro) -->
+    <div class="glass-blue rounded-3xl p-4 sm:p-5 mb-6 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span class="text-2xl">👤</span>
+        <div>
+          <p class="text-xs text-cyan-300 font-bold uppercase">Quem é você agora?</p>
+          <p id="current-player-label" class="font-display text-base sm:text-lg font-bold text-white">
+            João Augusto (11 Anos) 🎂
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-2">
+        <button id="role-birthday" onclick="selecionarJogador('aniversariante')" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-600 text-royal-950 font-display font-bold text-xs sm:text-sm shadow transition">
+          🎂 Sou João Augusto (11 anos)
+        </button>
+        <button id="role-cousin" onclick="selecionarJogador('primo')" class="px-4 py-2.5 rounded-xl bg-[#040B1A] hover:bg-blue-900/80 text-white border border-blue-400/35 font-display font-bold text-xs sm:text-sm transition">
+          🤟 Sou José Miguel (Primo)
+        </button>
+      </div>
+
+      <!-- Status da Conexão -->
+      <div class="flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#040B1A] border border-cyan-400/35 text-xs">
+        <span id="sync-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+        <span id="sync-status-text" class="text-cyan-200 font-semibold">Sala dos Primos Online</span>
+      </div>
+    </div>
+
+    <!-- Grid Principal: Jogo da Velha (Esquerda) + Chat de Aniversário (Direita) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+      <!-- COLUNA 1: JOGO DA VELHA DOS PRIMOS -->
+      <div class="lg:col-span-6 glass-blue rounded-3xl p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-display text-2xl font-bold text-white flex items-center gap-2">
+              <span>❌⭕</span>
+              <span>Jogo da Velha</span>
+            </h3>
+            <button onclick="reiniciarJogoDaVelha()" class="px-3.5 py-1.5 rounded-xl bg-blue-600/40 hover:bg-blue-600/60 text-cyan-200 text-xs font-bold transition">
+              🔄 Nova Partida
+            </button>
+          </div>
+
+          <!-- Placar -->
+          <div class="grid grid-cols-3 gap-2 mb-5 text-center">
+            <div class="rounded-2xl bg-[#040B1A]/90 p-2.5 border border-cyan-400/35">
+              <span class="text-xs text-cyan-300 block font-bold">🎂 João Augusto</span>
+              <span id="score-x" class="font-display text-2xl font-bold text-white">0</span>
+            </div>
+            <div class="rounded-2xl bg-[#040B1A]/90 p-2.5 border border-blue-400/25">
+              <span class="text-xs text-blue-200 block font-bold">🤝 Empates</span>
+              <span id="score-draw" class="font-display text-2xl font-bold text-blue-100">0</span>
+            </div>
+            <div class="rounded-2xl bg-[#040B1A]/90 p-2.5 border border-amber-400/35">
+              <span class="text-xs text-goldparty block font-bold">🤟 José Miguel</span>
+              <span id="score-o" class="font-display text-2xl font-bold text-goldparty">0</span>
+            </div>
+          </div>
+
+          <!-- Status da Vez -->
+          <div id="ttt-turn-banner" class="mb-4 py-2.5 px-4 rounded-2xl bg-[#0B1D3F] border border-cyan-400/35 text-center font-display font-bold text-sm sm:text-base text-cyan-200">
+            Vez de: 🎂 João Augusto (11 Anos)
+          </div>
+
+          <!-- Tabuleiro 3x3 -->
+          <div id="ttt-board" class="grid grid-cols-3 gap-3 max-w-xs mx-auto aspect-square">
+            <!-- 9 células geradas pelo JS -->
+          </div>
+        </div>
+
+        <!-- Modo Treino Rápido -->
+        <div class="mt-6 pt-4 border-t border-blue-400/25 flex items-center justify-between gap-2 text-xs text-slate-200">
+          <span>Testando sozinho agora?</span>
+          <label class="inline-flex items-center gap-2 cursor-pointer font-bold text-cyan-300">
+            <input id="bot-mode-toggle" type="checkbox" class="rounded accent-cyan-400 w-4 h-4" />
+            <span>Jogar contra Robô Azul 🤖</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- COLUNA 2: CHAT VISUAL DE FELIZ ANIVERSÁRIO -->
+      <div class="lg:col-span-6 glass-blue rounded-3xl p-6 flex flex-col justify-between min-h-[450px]">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-display text-2xl font-bold text-white flex items-center gap-2">
+              <span>💬</span>
+              <span>Chat da Homenagem</span>
+            </h3>
+            <span class="text-xs px-2.5 py-1 rounded-full bg-[#040B1A] border border-cyan-400/35 text-cyan-300 font-bold">
+              Ao Vivo 🤟
+            </span>
+          </div>
+          <p class="text-xs text-slate-200 mb-3">
+            Mande sua reação, emojis e sinais! Aparece na hora para João Augusto e José Miguel.
+          </p>
+        </div>
+
+        <!-- Lista de Mensagens -->
+        <div id="chat-messages" class="chat-scroll flex-1 max-h-64 overflow-y-auto space-y-2.5 pr-1 mb-4 p-3 rounded-2xl bg-[#040B1A]/90 border border-blue-500/30">
+          <!-- Mensagens carregadas via JS / Firebase -->
+        </div>
+
+        <!-- Botões de Resposta Rápida em Libras / Emojis -->
+        <div class="flex flex-wrap gap-1.5 mb-3">
+          <button onclick="enviarMensagemRapida('🤟 Amei a homenagem, José Miguel!')" class="px-3 py-1.5 rounded-full bg-blue-700/50 hover:bg-blue-600/70 text-xs font-bold text-cyan-200 transition">
+            🤟 Amei a homenagem!
+          </button>
+          <button onclick="enviarMensagemRapida('🙌 Parabéns pelos 11 anos, João Augusto!')" class="px-3 py-1.5 rounded-full bg-blue-700/50 hover:bg-blue-600/70 text-xs font-bold text-cyan-200 transition">
+            🙌 Parabéns 11 anos!
+          </button>
+          <button onclick="enviarMensagemRapida('🎂 O bolo estava top demais!')" class="px-3 py-1.5 rounded-full bg-amber-500/25 hover:bg-amber-500/40 text-xs font-bold text-goldparty transition">
+            🎂 Bolo top!
+          </button>
+          <button onclick="enviarMensagemRapida('🎮 Bora mais uma no Jogo da Velha!')" class="px-3 py-1.5 rounded-full bg-blue-700/50 hover:bg-blue-600/70 text-xs font-bold text-cyan-200 transition">
+            🎮 Bora jogar!
+          </button>
+        </div>
+
+        <!-- Campo de Envio de Mensagem -->
+        <form onsubmit="enviarMensagemForm(event)" class="flex gap-2">
+          <input
+            id="chat-input"
+            type="text"
+            maxlength="160"
+            placeholder="Escreva aqui: E aí João Augusto, gostou da homenagem? 🤟"
+            class="flex-1 px-4 py-3 rounded-2xl bg-[#040B1A] border border-blue-400/45 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-cyan-400"
+          />
+          <button type="submit" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-cyan-400 to-blue-600 text-royal-950 font-display font-bold text-sm shadow-lg hover:brightness-110 active:scale-95 transition">
+            Enviar 🚀
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- RODAPÉ -->
+  <footer class="py-10 px-4 text-center border-t border-blue-500/25 mt-10 bg-[#040B1A]">
+    <div class="max-w-xl mx-auto space-y-2">
+      <div class="text-3xl animate-wiggle-hand inline-block">🤟🎂💙</div>
+      <p class="font-display text-lg font-bold text-white">
+        Feliz 11 Anos, João Augusto!
+      </p>
+      <p class="text-xs sm:text-sm text-slate-300">
+        Homenagem feita com carinho pelo seu primo José Miguel em Libras &amp; Azul.
+      </p>
+    </div>
+  </footer>
+
+  <!-- MODAL DE AMPLIAÇÃO DE FOTO -->
+  <div id="photo-modal" onclick="fecharModalFoto()" class="fixed inset-0 z-50 hidden bg-royal-950/90 backdrop-blur-md p-4 flex items-center justify-center">
+    <div onclick="event.stopPropagation()" class="glass-blue rounded-3xl p-3 sm:p-4 max-w-2xl w-full relative">
+      <button onclick="fecharModalFoto()" class="absolute -top-3 -right-3 w-10 h-10 rounded-full bg-goldparty text-royal-950 font-bold text-lg shadow-xl flex items-center justify-center hover:scale-110 transition">
+        ✕
+      </button>
+      <img id="modal-img" src="" alt="Foto ampliada" class="w-full max-h-[75vh] object-contain rounded-2xl bg-royal-900" />
+      <p id="modal-caption" class="font-display text-center text-white text-base sm:text-lg font-bold mt-3"></p>
+    </div>
+  </div>
+
+  <!-- SCRIPT PRINCIPAL + SINCRONIZAÇÃO EM TEMPO REAL (FIREBASE + FALLBACK INSTANTÂNEO) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot, collection, addDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================================
+    // 1. DADOS DAS 7 FOTOS DO CARROSSEL HORIZONTAL (ESQUERDA -> DIREITA, SEM NUMERAÇÃO)
+    // =========================================================================
+    const fotosCarrossel = [
+      {
+        url: "https://i.ibb.co/HD7NZfwQ/IMG-20261202-WA0035.jpg",
+        legenda: "#PresenteTop 🏀🎂",
+        sinal: "🎂"
+      },
+      {
+        url: "https://i.ibb.co/NnxNFjgs/IMG-20261202-WA0034.jpg",
+        legenda: "#MomentoTop 🎉🎈",
+        sinal: "🤟"
+      },
+      {
+        url: "https://i.ibb.co/VWFgV43S/IMG-20261202-WA0037.jpg",
+        legenda: "#DiversãoGarantida 🥳🎊",
+        sinal: "🙌"
+      },
+      {
+        url: "https://i.ibb.co/7tn3d5vy/IMG-20261202-WA0036.jpg",
+        legenda: "#PrimosUnidos 💙⭐",
+        sinal: "🤝"
+      },
+      {
+        url: "https://i.ibb.co/5WdvSDbw/IMG-20261202-WA0039.jpg",
+        legenda: "#SorrisoDe11Anos 🎂🎉",
+        sinal: "🤟"
+      },
+      {
+        url: "https://i.ibb.co/VWdtWgMR/IMG-20261202-WA0038.jpg",
+        legenda: "#ResenhaBoa 🚀🥳",
+        sinal: "👏"
+      },
+      {
+        url: "https://i.ibb.co/SDk7qWTf/IMG-20261202-WA0040.jpg",
+        legenda: "#CraqueDemais 🏆🎈",
+        sinal: "☝️☝️"
+      }
+    ];
+
+    function montarCarrosselHorizontal() {
+      const track = document.getElementById("marquee-track");
+      if (!track) return;
+
+      // Duplica a lista para que a esteira deslize continuamente sem cortes
+      const listaDuplicada = [...fotosCarrossel, ...fotosCarrossel];
+      track.innerHTML = listaDuplicada.map((item) => `
+        <div
+          onclick="abrirModalFoto('${item.url}', '${item.legenda}')"
+          class="cursor-pointer group relative w-64 sm:w-72 shrink-0 glass-blue rounded-3xl p-2.5 border border-cyan-400/35 hover:border-goldparty transition duration-300 hover:-translate-y-1"
+        >
+          <div class="relative aspect-[4/5] rounded-2xl overflow-hidden bg-royal-900">
+            <img
+              src="${item.url}"
+              alt="${item.legenda}"
+              loading="lazy"
+              onerror="this.onerror=null;this.src='https://placehold.co/600x750/0A1F44/ffffff?text=Feliz+11+Anos+%F0%9F%8E%82';"
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+            />
+            <span class="absolute top-2.5 right-2.5 w-9 h-9 rounded-full bg-[#040B1A]/90 border border-cyan-400/35 backdrop-blur flex items-center justify-center text-base shadow">
+              ${item.sinal}
+            </span>
+          </div>
+          <div class="pt-2.5 pb-1 px-2 flex items-center justify-between">
+            <span class="font-display font-bold text-sm text-white">${item.legenda}</span>
+            <span class="text-xs text-cyan-300 font-semibold">Ver 🔍</span>
+          </div>
+        </div>
+      `).join("");
     }
-    window.addEventListener('resize', redimensionar);
-    redimensionar();
 
-    const particulas = [];
-    const coresConfete = ['#2589ff', '#60c5ff', '#ffd500', '#ffffff', '#00e5ff', '#ff5252'];
-    const emojisFesta = ['🎂', '🍰', '🎈', '🎉', '💙', '⭐'];
+    // =========================================================================
+    // 2. SISTEMA DE CONFETES ANIMADOS (CANVAS RESPONSIVO)
+    // =========================================================================
+    const canvas = document.getElementById("confetti-canvas");
+    const ctx = canvas.getContext("2d");
+    let particulas = [];
+    const coresFesta = ["#38bdf8", "#2563eb", "#ffd166", "#ffffff", "#00d2ff", "#60a5fa"];
 
-    class Particula {
-      constructor(x, y, tipo, explosao = false) {
-        this.x = x ?? Math.random() * largura;
-        this.y = y ?? (explosao ? altura * 0.7 : -30);
-        this.tipo = tipo;
-        this.tamanho = tipo === 'emoji' ? (20 + Math.random() * 14) : (6 + Math.random() * 7);
-        this.cor = coresConfete[Math.floor(Math.random() * coresConfete.length)];
-        this.emoji = emojisFesta[Math.floor(Math.random() * emojisFesta.length)];
-        
-        if (explosao) {
-          const angulo = -Math.PI / 2 + (Math.random() - 0.5) * 1.4;
-          const forca = 7 + Math.random() * 11;
-          this.vx = Math.cos(angulo) * forca;
-          this.vy = Math.sin(angulo) * forca;
-        } else {
-          this.vx = (Math.random() - 0.5) * 2;
-          this.vy = 1.5 + Math.random() * 2.8;
-        }
-        
-        this.gravidade = explosao ? 0.25 : 0.02;
-        this.rotacao = Math.random() * 360;
-        this.velRotacao = (Math.random() - 0.5) * 8;
-        this.explosao = explosao;
+    function redimensionarCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", redimensionarCanvas);
+    redimensionarCanvas();
+
+    window.dispararConfetes = function(quantidade = 80) {
+      for (let i = 0; i < quantidade; i++) {
+        particulas.push({
+          x: Math.random() * canvas.width,
+          y: -20 - Math.random() * 140,
+          w: 7 + Math.random() * 7,
+          h: 10 + Math.random() * 8,
+          color: coresFesta[Math.floor(Math.random() * coresFesta.length)],
+          vx: -2.2 + Math.random() * 4.4,
+          vy: 2.5 + Math.random() * 4.2,
+          rot: Math.random() * 360,
+          vrot: -6 + Math.random() * 12
+        });
       }
+    };
 
-      atualizar() {
-        this.x += this.vx;
-        this.y += this.vy;
-        this.vy += this.gravidade;
-        this.rotacao += this.velRotacao;
+    function animarConfetes() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particulas.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vrot;
 
-        if (!this.explosao && this.y > altura + 40) {
-          this.y = -30;
-          this.x = Math.random() * largura;
-          this.vy = 1.5 + Math.random() * 2.5;
-        }
-      }
-
-      desenhar() {
         ctx.save();
-        ctx.translate(this.x, this.y);
-        ctx.rotate((this.rotacao * Math.PI) / 180);
-
-        if (this.tipo === 'emoji') {
-          ctx.font = `${this.tamanho}px serif`;
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText(this.emoji, 0, 0);
-        } else {
-          ctx.fillStyle = this.cor;
-          ctx.fillRect(-this.tamanho / 2, -this.tamanho / 2, this.tamanho, this.tamanho * 0.6);
-        }
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rot * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
         ctx.restore();
-      }
-    }
-
-    for (let i = 0; i < 45; i++) {
-      const p = new Particula(Math.random() * largura, Math.random() * altura, i % 4 === 0 ? 'emoji' : 'confete');
-      particulas.push(p);
-    }
-
-    function estourarConfetes(centro = false) {
-      const origemX = centro ? largura / 2 : (Math.random() * largura * 0.6 + largura * 0.2);
-      const origemY = altura * 0.78;
-      for (let i = 0; i < 38; i++) {
-        particulas.push(new Particula(origemX, origemY, i % 3 === 0 ? 'emoji' : 'confete', true));
-      }
-      if (particulas.length > 220) {
-        particulas.splice(0, particulas.length - 220);
-      }
-    }
-
-    function animar() {
-      ctx.clearRect(0, 0, largura, altura);
-      for (let i = particulas.length - 1; i >= 0; i--) {
-        particulas[i].atualizar();
-        particulas[i].desenhar();
-        if (particulas[i].explosao && particulas[i].y > altura + 60) {
-          particulas.splice(i, 1);
-        }
-      }
-      requestAnimationFrame(animar);
-    }
-    animar();
-
-    setTimeout(() => estourarConfetes(true), 400);
-
-    const cards = document.querySelectorAll('.card-foto');
-    const observador = new IntersectionObserver((entradas) => {
-      entradas.forEach((entrada) => {
-        if (entrada.isIntersecting && !entrada.target.classList.contains('visivel')) {
-          entrada.target.classList.add('visivel');
-          estourarConfetes(false);
-        }
       });
-    }, { threshold: 0.25 });
 
-    cards.forEach((card) => observador.observe(card));
+      particulas = particulas.filter((p) => p.y < canvas.height + 40);
+      requestAnimationFrame(animarConfetes);
+    }
+
+    // =========================================================================
+    // 3. INTERAÇÕES DE LIBRAS, BOLO E GALERIA
+    // =========================================================================
+    window.trocarFalaMascote = function(texto) {
+      const balao = document.getElementById("mascot-speech");
+      if (balao) {
+        balao.innerHTML = `"${texto}"<div class="w-3.5 h-3.5 bg-white rotate-45 absolute -bottom-1.5 left-1/2 -translate-x-1/2"></div>`;
+      }
+      window.dispararConfetes(35);
+    };
+
+    window.ativarCardLibras = function(el, mensagem) {
+      const banner = document.getElementById("libras-feedback-banner");
+      if (banner) {
+        banner.textContent = mensagem;
+        banner.classList.add("bg-blue-600/50");
+        setTimeout(() => banner.classList.remove("bg-blue-600/50"), 500);
+      }
+      window.dispararConfetes(25);
+    };
+
+    let esteiraPausada = false;
+    window.alternarEsteira = function() {
+      const track = document.getElementById("marquee-track");
+      const icon = document.getElementById("marquee-icon");
+      const text = document.getElementById("marquee-text");
+      esteiraPausada = !esteiraPausada;
+      if (esteiraPausada) {
+        track.classList.add("paused");
+        icon.textContent = "▶️";
+        text.textContent = "Continuar Desfile";
+      } else {
+        track.classList.remove("paused");
+        icon.textContent = "⏸️";
+        text.textContent = "Pausar Desfile";
+      }
+    };
+
+    window.abrirModalFoto = function(src, legenda) {
+      const modal = document.getElementById("photo-modal");
+      document.getElementById("modal-img").src = src;
+      document.getElementById("modal-caption").textContent = legenda;
+      modal.classList.remove("hidden");
+    };
+
+    window.fecharModalFoto = function() {
+      document.getElementById("photo-modal").classList.add("hidden");
+    };
+
+    // Bolo Interativo (Apagar / Acender Velinha)
+    window.apagarVela = function() {
+      const flame = document.getElementById("candle-flame-group");
+      const smoke = document.getElementById("candle-smoke-group");
+      const instruction = document.getElementById("cake-instruction");
+      const btnBlow = document.getElementById("btn-blow-candle");
+      const btnRelight = document.getElementById("btn-relight-candle");
+
+      if (!flame.classList.contains("hidden")) {
+        flame.classList.add("hidden");
+        smoke.classList.remove("hidden");
+        instruction.innerHTML = "🎉 <strong class='text-goldparty'>UHUUUL! Pedido feito!</strong> Feliz 11 Anos, João Augusto! 🤟🎂";
+        btnBlow.classList.add("hidden");
+        btnRelight.classList.remove("hidden");
+        window.dispararConfetes(140);
+      }
+    };
+
+    window.acenderVela = function() {
+      document.getElementById("candle-flame-group").classList.remove("hidden");
+      document.getElementById("candle-smoke-group").classList.add("hidden");
+      document.getElementById("cake-instruction").textContent = "Toque no botão abaixo (ou clique direto na chama da vela) para assoprar e comemorar com José Miguel!";
+      document.getElementById("btn-blow-candle").classList.remove("hidden");
+      document.getElementById("btn-relight-candle").classList.add("hidden");
+    };
+
+    // Observador de Rolagem para as 3 Fotos Verticais
+    function iniciarAnimacaoRolagem() {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+            }
+          });
+        },
+        { threshold: 0.16 }
+      );
+      document.querySelectorAll(".reveal-card").forEach((card) => observer.observe(card));
+    }
+
+    // =========================================================================
+    // 4. ARENA DOS PRIMOS: JOGO DA VELHA + CHAT SINCRONIZADO EM TEMPO REAL
+    // =========================================================================
+    let jogadorAtualRole = "aniversariante"; // 'aniversariante' (X = 🎂) ou 'primo' (O = 🤟)
+    let estadoJogo = {
+      board: ["", "", "", "", "", "", "", "", ""],
+      turn: "X",
+      winner: null,
+      scores: { X: 0, O: 0, draw: 0 }
+    };
+
+    let mensagensChat = [
+      {
+        senderRole: "primo",
+        senderName: "José Miguel 🤟",
+        text: "Feliz 11 anos, João Augusto! E aí, gostou da homenagem que fiz pra você? 🎂💙",
+        createdAt: Date.now() - 5000
+      }
+    ];
+
+    // Canal entre abas no mesmo navegador + Firestore para dispositivos diferentes
+    const bc = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("arena_primos_11_anos") : null;
+    if (bc) {
+      bc.onmessage = (event) => {
+        if (event.data?.type === "TTT_UPDATE") {
+          estadoJogo = event.data.payload;
+          renderizarTabuleiro();
+        } else if (event.data?.type === "CHAT_NEW") {
+          mensagensChat.push(event.data.payload);
+          renderizarChat();
+        }
+      };
+    }
+
+    // Configuração Firebase (se disponível no ambiente)
+    let db = null;
+    let user = null;
+    const appId = typeof __app_id !== "undefined" ? __app_id : "aniversario-11-anos-primos";
+
+    async function inicializarSyncNuvem() {
+      try {
+        if (typeof __firebase_config === "undefined") return;
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          user = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          user = cred.user;
+        }
+
+        if (!user) return;
+
+        // Escuta ao vivo do Jogo da Velha
+        const gameDocRef = doc(db, "artifacts", appId, "public", "data", "arena_primos", "jogo_da_velha");
+        onSnapshot(
+          gameDocRef,
+          (snap) => {
+            if (snap.exists()) {
+              const data = snap.data();
+              estadoJogo = {
+                board: JSON.parse(data.board || '["","","","","","","","",""]'),
+                turn: data.turn || "X",
+                winner: data.winner || null,
+                scores: data.scores || { X: 0, O: 0, draw: 0 }
+              };
+              renderizarTabuleiro();
+            }
+          },
+          (err) => console.warn("Sync jogo:", err)
+        );
+
+        // Escuta ao vivo do Chat
+        const chatColRef = collection(db, "artifacts", appId, "public", "data", "arena_chat");
+        onSnapshot(
+          chatColRef,
+          (snapshot) => {
+            const lista = [];
+            snapshot.forEach((docItem) => {
+              lista.push({ id: docItem.id, ...docItem.data() });
+            });
+            lista.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+            if (lista.length > 0) {
+              mensagensChat = lista;
+              renderizarChat();
+            }
+          },
+          (err) => console.warn("Sync chat:", err)
+        );
+      } catch (e) {
+        console.warn("Modo local ativo:", e);
+      }
+    }
+
+    async function salvarEstadoJogo() {
+      renderizarTabuleiro();
+      if (bc) bc.postMessage({ type: "TTT_UPDATE", payload: estadoJogo });
+
+      if (db && user) {
+        try {
+          const gameDocRef = doc(db, "artifacts", appId, "public", "data", "arena_primos", "jogo_da_velha");
+          await setDoc(gameDocRef, {
+            board: JSON.stringify(estadoJogo.board),
+            turn: estadoJogo.turn,
+            winner: estadoJogo.winner,
+            scores: estadoJogo.scores,
+            updatedAt: Date.now()
+          });
+        } catch (e) {
+          console.warn("Erro ao salvar jogada:", e);
+        }
+      }
+    }
+
+    window.selecionarJogador = function(role) {
+      jogadorAtualRole = role;
+      const label = document.getElementById("current-player-label");
+      const btnBday = document.getElementById("role-birthday");
+      const btnCousin = document.getElementById("role-cousin");
+
+      if (role === "aniversariante") {
+        label.textContent = "João Augusto (11 Anos) 🎂";
+        btnBday.className = "px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-600 text-royal-950 font-display font-bold text-xs sm:text-sm shadow transition";
+        btnCousin.className = "px-4 py-2.5 rounded-xl bg-[#040B1A] hover:bg-blue-900/80 text-white border border-blue-400/35 font-display font-bold text-xs sm:text-sm transition";
+      } else {
+        label.textContent = "José Miguel (Primo) 🤟";
+        btnCousin.className = "px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-300 to-amber-500 text-royal-950 font-display font-bold text-xs sm:text-sm shadow transition";
+        btnBday.className = "px-4 py-2.5 rounded-xl bg-[#040B1A] hover:bg-blue-900/80 text-white border border-blue-400/35 font-display font-bold text-xs sm:text-sm transition";
+      }
+    };
+
+    function verificarVencedor(b) {
+      const linhas = [
+        [0, 1, 2], [3, 4, 5], [6, 7, 8],
+        [0, 3, 6], [1, 4, 7], [2, 5, 8],
+        [0, 4, 8], [2, 4, 6]
+      ];
+      for (const [a, c, d] of linhas) {
+        if (b[a] && b[a] === b[c] && b[a] === b[d]) return b[a];
+      }
+      if (b.every((cell) => cell !== "")) return "DRAW";
+      return null;
+    }
+
+    window.jogarCelula = function(index) {
+      if (estadoJogo.winner || estadoJogo.board[index] !== "") return;
+
+      const botAtivo = document.getElementById("bot-mode-toggle")?.checked;
+      const simboloDoJogador = jogadorAtualRole === "aniversariante" ? "X" : "O";
+
+      // Se não estiver no modo robô, respeita a vez de cada primo
+      if (!botAtivo && estadoJogo.turn !== simboloDoJogador) {
+        const banner = document.getElementById("ttt-turn-banner");
+        banner.textContent = `⏳ Calma! Agora é a vez de ${estadoJogo.turn === "X" ? "🎂 João Augusto (11 Anos)" : "🤟 José Miguel"}!`;
+        return;
+      }
+
+      estadoJogo.board[index] = estadoJogo.turn;
+      const res = verificarVencedor(estadoJogo.board);
+
+      if (res) {
+        estadoJogo.winner = res;
+        if (res === "X") {
+          estadoJogo.scores.X++;
+          window.dispararConfetes(75);
+        } else if (res === "O") {
+          estadoJogo.scores.O++;
+          window.dispararConfetes(75);
+        } else {
+          estadoJogo.scores.draw++;
+        }
+        salvarEstadoJogo();
+        return;
+      }
+
+      estadoJogo.turn = estadoJogo.turn === "X" ? "O" : "X";
+      salvarEstadoJogo();
+
+      // Jogada automática do Robô Azul se ativado
+      if (botAtivo && !estadoJogo.winner) {
+        setTimeout(() => {
+          const vazias = estadoJogo.board
+            .map((v, i) => (v === "" ? i : null))
+            .filter((v) => v !== null);
+          if (vazias.length > 0 && !estadoJogo.winner) {
+            const escolha = vazias[Math.floor(Math.random() * vazias.length)];
+            estadoJogo.board[escolha] = estadoJogo.turn;
+            const resBot = verificarVencedor(estadoJogo.board);
+            if (resBot) {
+              estadoJogo.winner = resBot;
+              if (resBot === "X") estadoJogo.scores.X++;
+              else if (resBot === "O") estadoJogo.scores.O++;
+              else estadoJogo.scores.draw++;
+            } else {
+              estadoJogo.turn = estadoJogo.turn === "X" ? "O" : "X";
+            }
+            salvarEstadoJogo();
+          }
+        }, 420);
+      }
+    };
+
+    window.reiniciarJogoDaVelha = function() {
+      estadoJogo.board = ["", "", "", "", "", "", "", "", ""];
+      estadoJogo.turn = "X";
+      estadoJogo.winner = null;
+      salvarEstadoJogo();
+    };
+
+    function renderizarTabuleiro() {
+      const boardEl = document.getElementById("ttt-board");
+      const banner = document.getElementById("ttt-turn-banner");
+      if (!boardEl) return;
+
+      document.getElementById("score-x").textContent = estadoJogo.scores.X;
+      document.getElementById("score-o").textContent = estadoJogo.scores.O;
+      document.getElementById("score-draw").textContent = estadoJogo.scores.draw;
+
+      if (estadoJogo.winner === "X") {
+        banner.innerHTML = "🏆 Vitória de <span class='text-goldparty'>João Augusto (11 Anos) 🎂</span>!";
+      } else if (estadoJogo.winner === "O") {
+        banner.innerHTML = "🏆 Vitória de <span class='text-goldparty'>José Miguel 🤟</span>!";
+      } else if (estadoJogo.winner === "DRAW") {
+        banner.textContent = "🤝 Deu Empate! Primos igualmente craques!";
+      } else {
+        banner.textContent =
+          estadoJogo.turn === "X"
+            ? "Vez de: 🎂 João Augusto (11 Anos)"
+            : "Vez de: 🤟 José Miguel";
+      }
+
+      boardEl.innerHTML = estadoJogo.board
+        .map((cell, idx) => {
+          const icone = cell === "X" ? "🎂" : cell === "O" ? "🤟" : "";
+          const bgClasse =
+            cell === "X"
+              ? "bg-cyan-500/25 border-cyan-400"
+              : cell === "O"
+              ? "bg-amber-400/25 border-goldparty"
+              : "bg-[#040B1A]/90 border-blue-400/35 hover:bg-blue-900/70";
+          return `
+            <button
+              onclick="jogarCelula(${idx})"
+              class="rounded-2xl border-2 ${bgClasse} flex items-center justify-center text-3xl sm:text-4xl font-bold shadow-inner transition active:scale-90 aspect-square"
+              aria-label="Casa ${idx + 1}"
+            >
+              ${icone}
+            </button>
+          `;
+        })
+        .join("");
+    }
+
+    // Chat de Aniversário
+    async function publicarMensagemChat(texto) {
+      const limpo = texto.trim();
+      if (!limpo) return;
+
+      const novaMsg = {
+        senderRole: jogadorAtualRole,
+        senderName: jogadorAtualRole === "aniversariante" ? "João Augusto (11 Anos) 🎂" : "José Miguel 🤟",
+        text: limpo,
+        createdAt: Date.now()
+      };
+
+      mensagensChat.push(novaMsg);
+      renderizarChat();
+
+      if (bc) bc.postMessage({ type: "CHAT_NEW", payload: novaMsg });
+
+      if (db && user) {
+        try {
+          const chatColRef = collection(db, "artifacts", appId, "public", "data", "arena_chat");
+          await addDoc(chatColRef, novaMsg);
+        } catch (e) {
+          console.warn("Erro ao enviar mensagem:", e);
+        }
+      }
+    }
+
+    window.enviarMensagemForm = function(e) {
+      e.preventDefault();
+      const input = document.getElementById("chat-input");
+      if (!input.value.trim()) return;
+      publicarMensagemChat(input.value);
+      input.value = "";
+    };
+
+    window.enviarMensagemRapida = function(texto) {
+      publicarMensagemChat(texto);
+      window.dispararConfetes(25);
+    };
+
+    function renderizarChat() {
+      const container = document.getElementById("chat-messages");
+      if (!container) return;
+
+      container.innerHTML = mensagensChat
+        .map((m) => {
+          const souEu = m.senderRole === jogadorAtualRole;
+          return `
+            <div class="flex flex-col ${souEu ? "items-end" : "items-start"}">
+              <span class="text-[11px] font-bold ${
+                m.senderRole === "aniversariante" ? "text-cyan-300" : "text-goldparty"
+              } mb-0.5 px-1">
+                ${m.senderName}
+              </span>
+              <div class="max-w-[85%] px-3.5 py-2 rounded-2xl text-sm leading-snug ${
+                souEu
+                  ? "bg-gradient-to-r from-cyan-500 to-blue-600 text-white rounded-br-sm"
+                  : "bg-blue-900/80 text-blue-50 border border-blue-400/25 rounded-bl-sm"
+              }">
+                ${escapeHTML(m.text)}
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // =========================================================================
+    // 5. INICIALIZAÇÃO AO CARREGAR A PÁGINA
+    // =========================================================================
+    window.addEventListener("load", () => {
+      montarCarrosselHorizontal();
+      iniciarAnimacaoRolagem();
+      renderizarTabuleiro();
+      renderizarChat();
+      animarConfetes();
+      window.dispararConfetes(90);
+      inicializarSyncNuvem();
+    });
   </script>
 </body>
 </html>
