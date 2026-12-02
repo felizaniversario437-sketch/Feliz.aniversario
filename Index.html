@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz 8 Anos, Diego! - Com amor, Vovó Patrícia</title>
+  <style>
+    :root {
+      --azul-fundo: #061838;
+      --azul-medio: #0d3b8c;
+      --azul-claro: #2589ff;
+      --azul-brilho: #60c5ff;
+      --amarelo-lego: #ffd500;
+      --vermelho-lego: #e62e2d;
+      --verde-lego: #00a859;
+      --branco: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(180deg, #041129 0%, #0a2d6e 50%, #05183b 100%);
+      color: var(--branco);
+      overflow-x: hidden;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* ================= CENÁRIO DE BLOCOS (LEGO) EM CSS PURO ================= */
+    .cenario-lego {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.22;
+      background-image: 
+        radial-gradient(circle at 25px 25px, rgba(255,255,255,0.35) 8px, transparent 9px),
+        radial-gradient(circle at 75px 25px, rgba(255,255,255,0.35) 8px, transparent 9px),
+        radial-gradient(circle at 25px 75px, rgba(255,255,255,0.35) 8px, transparent 9px),
+        radial-gradient(circle at 75px 75px, rgba(255,255,255,0.35) 8px, transparent 9px);
+      background-size: 100px 100px;
+    }
+
+    .bloco-flutuante {
+      position: fixed;
+      border-radius: 8px;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.28;
+      box-shadow: inset 0 -6px 0 rgba(0,0,0,0.3), 0 8px 16px rgba(0,0,0,0.4);
+      animation: flutuarBloco 7s ease-in-out infinite;
+    }
+
+    .bloco-flutuante::before,
+    .bloco-flutuante::after {
+      content: '';
+      position: absolute;
+      top: -8px;
+      width: 22%;
+      height: 8px;
+      background: inherit;
+      border-radius: 4px 4px 0 0;
+      filter: brightness(1.15);
+    }
+    .bloco-flutuante::before { left: 18%; }
+    .bloco-flutuante::after { right: 18%; }
+
+    .b1 { width: 90px; height: 45px; background: var(--azul-claro); top: 12%; left: 6%; animation-delay: 0s; }
+    .b2 { width: 110px; height: 50px; background: var(--amarelo-lego); top: 38%; right: 5%; animation-delay: 1.5s; }
+    .b3 { width: 80px; height: 42px; background: var(--verde-lego); bottom: 22%; left: 8%; animation-delay: 3s; }
+    .b4 { width: 100px; height: 48px; background: var(--vermelho-lego); bottom: 10%; right: 10%; animation-delay: 2s; }
+
+    @keyframes flutuarBloco {
+      0%, 100% { transform: translateY(0px) rotate(-3deg); }
+      50% { transform: translateY(-18px) rotate(3deg); }
+    }
+
+    /* ================= CANVAS DE CONFETES E BOLOS ================= */
+    #canvas-festa {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* ================= CONTAINER PRINCIPAL ================= */
+    .container {
+      position: relative;
+      z-index: 3;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 32px 18px 80px;
+    }
+
+    /* ================= HERO / TOPO ================= */
+    .hero {
+      text-align: center;
+      background: rgba(13, 59, 140, 0.72);
+      backdrop-filter: blur(10px);
+      border: 3px solid var(--azul-brilho);
+      border-radius: 26px;
+      padding: 36px 22px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.45), 0 0 25px rgba(37, 137, 255, 0.35);
+      margin-bottom: 42px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .badge-idade {
+      display: inline-block;
+      background: linear-gradient(135deg, #ffd500, #ff9900);
+      color: #061838;
+      font-weight: 900;
+      font-size: 1rem;
+      padding: 8px 22px;
+      border-radius: 50px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      box-shadow: 0 5px 15px rgba(255, 213, 0, 0.4);
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 6vw, 3.3rem);
+      font-weight: 900;
+      line-height: 1.15;
+      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+      margin-bottom: 10px;
+    }
+
+    .hero h1 span {
+      color: var(--amarelo-lego);
+    }
+
+    .subtitulo {
+      font-size: 1.15rem;
+      color: #d6ecff;
+      margin-bottom: 24px;
+    }
+
+    /* ================= LÍNGUA DE SOGRA ANIMADA ================= */
+    .palco-lingua {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 28px;
+      margin: 18px 0 24px;
+      height: 54px;
+    }
+
+    .lingua-sogra {
+      display: flex;
+      align-items: center;
+    }
+
+    .lingua-sogra.esquerda {
+      transform: scaleX(-1);
+    }
+
+    .bocal {
+      width: 24px;
+      height: 12px;
+      background: #ff3b3b;
+      border-radius: 4px;
+      z-index: 2;
+    }
+
+    .tira-papel {
+      height: 16px;
+      background: repeating-linear-gradient(
+        45deg,
+        #ffd500,
+        #ffd500 10px,
+        #2589ff 10px,
+        #2589ff 20px
+      );
+      border-radius: 0 12px 12px 0;
+      transform-origin: left center;
+      animation: soprarLingua 2.4s ease-in-out infinite;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+    }
+
+    .lingua-sogra.esquerda .tira-papel {
+      animation-delay: 1.2s;
+    }
+
+    @keyframes soprarLingua {
+      0%, 100% { width: 14px; border-radius: 50%; transform: rotate(0deg); }
+      35% { width: 115px; border-radius: 0 10px 10px 0; transform: rotate(-4deg); }
+      55% { width: 115px; border-radius: 0 10px 10px 0; transform: rotate(4deg); }
+      80% { width: 14px; border-radius: 50%; transform: rotate(0deg); }
+    }
+
+    /* ================= BOTÃO DE ESTOURAR FESTA ================= */
+    .btn-festa {
+      background: linear-gradient(135deg, #2589ff, #0055cc);
+      color: #fff;
+      border: 2px solid #80d0ff;
+      padding: 14px 28px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 85, 204, 0.5);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-festa:hover {
+      transform: scale(1.06);
+      box-shadow: 0 10px 26px rgba(96, 197, 255, 0.7);
+    }
+
+    .btn-festa:active {
+      transform: scale(0.96);
+    }
+
+    /* ================= CARDS DAS FOTOS (SCROLL REVEAL) ================= */
+    .galeria {
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+      margin-bottom: 48px;
+    }
+
+    .card-foto {
+      background: rgba(10, 42, 102, 0.82);
+      border: 2px solid rgba(96, 197, 255, 0.5);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      transform: translateY(45px) scale(0.96);
+      transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card-foto.visivel {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .moldura-img {
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #041129;
+      border: 3px solid var(--azul-claro);
+      position: relative;
+    }
+
+    .moldura-img img {
+      width: 100%;
+      max-height: 520px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .card-foto:hover .moldura-img img {
+      transform: scale(1.03);
+    }
+
+    .legenda-foto {
+      padding: 18px 8px 6px;
+      text-align: center;
+    }
+
+    .tag-momento {
+      display: inline-block;
+      background: rgba(37, 137, 255, 0.25);
+      color: var(--azul-brilho);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .legenda-foto p {
+      font-size: 1.12rem;
+      line-height: 1.55;
+      color: #eef7ff;
+      font-weight: 500;
+    }
+
+    /* ================= CARTA DA VOVÓ PATRÍCIA ================= */
+    .carta-vovo {
+      background: linear-gradient(145deg, #0e3f96, #072257);
+      border: 3px solid var(--amarelo-lego);
+      border-radius: 28px;
+      padding: 36px 26px;
+      text-align: center;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+      position: relative;
+    }
+
+    .icone-bolo-topo {
+      font-size: 3.4rem;
+      margin-bottom: 10px;
+      display: inline-block;
+      animation: pularBolo 1.8s ease-in-out infinite;
+    }
+
+    @keyframes pularBolo {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .carta-vovo h2 {
+      font-size: 1.8rem;
+      color: var(--amarelo-lego);
+      margin-bottom: 18px;
+    }
+
+    .texto-carta {
+      font-size: 1.15rem;
+      line-height: 1.75;
+      color: #f0f8ff;
+      max-width: 620px;
+      margin: 0 auto 24px;
+    }
+
+    .texto-carta strong {
+      color: #80d0ff;
+    }
+
+    .assinatura {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--amarelo-lego);
+      margin-top: 12px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 38px;
+      font-size: 0.9rem;
+      color: #8bb8e8;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cenário Estilo Blocos / Lego em CSS Puro -->
+  <div class="cenario-lego"></div>
+  <div class="bloco-flutuante b1"></div>
+  <div class="bloco-flutuante b2"></div>
+  <div class="bloco-flutuante b3"></div>
+  <div class="bloco-flutuante b4"></div>
+
+  <!-- Canvas de Confetes, Bolos e Explosões -->
+  <canvas id="canvas-festa"></canvas>
+
+  <main class="container">
+    <!-- Cabeçalho Principal -->
+    <header class="hero">
+      <div class="badge-idade">🎂 Aniversário de 8 Anos 💙</div>
+      <h1>Parabéns, <span>Diego!</span></h1>
+      <p class="subtitulo">Hoje o dia é todo seu, meu netinho querido! Muitos anos de vida, saúde e felicidade!</p>
+
+      <!-- Línguas de Sogra Soprando -->
+      <div class="palco-lingua" aria-hidden="true">
+        <div class="lingua-sogra esquerda">
+          <div class="bocal"></div>
+          <div class="tira-papel"></div>
+        </div>
+        <div style="font-size: 2rem;">🥳</div>
+        <div class="lingua-sogra direita">
+          <div class="bocal"></div>
+          <div class="tira-papel"></div>
+        </div>
+      </div>
+
+      <button class="btn-festa" onclick="estourarConfetes(true)">
+        🎉 Estourar Mais Confetes e Bolos! 🎂
+      </button>
+    </header>
+
+    <!-- Galeria de Fotos com Revelação ao Rolar -->
+    <section class="galeria">
+      <!-- 1ª FOTO: NENÉM (QUANDO NASCEU) -->
+      <article class="card-foto">
+        <div class="moldura-img">
+          <img src="https://i.ibb.co/Lhn76Bw5/IMG-20261201-WA0004.jpg" alt="Diego bebê quando nasceu" loading="lazy" />
+        </div>
+        <div class="legenda-foto">
+          <span class="tag-momento">👶 Quando Você Nasceu</span>
+          <p>"Foi essa criança linda que chegou ao mundo e encheu a vida da vovó de luz desde o primeiro dia!"</p>
+        </div>
+      </article>
+
+      <!-- 2ª FOTO: ANTIGA 1ª -->
+      <article class="card-foto">
+        <div class="moldura-img">
+          <img src="https://i.ibb.co/Zz8SpD77/IMG-20261201-WA0003.jpg" alt="Diego sorrindo" loading="lazy" />
+        </div>
+        <div class="legenda-foto">
+          <span class="tag-momento">💙 Meu Orgulho</span>
+          <p>"Meu netinho querido, o seu sorriso ilumina os meus dias e enche o coração da vovó de alegria!"</p>
+        </div>
+      </article>
+
+      <!-- 3ª FOTO -->
+      <article class="card-foto">
+        <div class="moldura-img">
+          <img src="https://i.ibb.co/wZQbdDf5/IMG-20261201-WA0012.jpg" alt="Diego se divertindo" loading="lazy" />
+        </div>
+        <div class="legenda-foto">
+          <span class="tag-momento">🧱 Mundo de Aventuras</span>
+          <p>"Que você continue construindo sonhos lindos, brincando, descobrindo o mundo e sendo esse menino tão especial!"</p>
+        </div>
+      </article>
+
+      <!-- 4ª FOTO -->
+      <article class="card-foto">
+        <div class="moldura-img">
+          <img src="https://i.ibb.co/0VfRQjMW/IMG-20261201-WA0018.jpg" alt="Carinho entre avó e neto" loading="lazy" />
+        </div>
+        <div class="legenda-foto">
+          <span class="tag-momento">🤗 Sempre Juntos</span>
+          <p>"Saiba que em todos os passos da sua vida, a vovó sempre estará segurando a sua mão para cuidar e proteger você."</p>
+        </div>
+      </article>
+
+      <!-- 5ª FOTO -->
+      <article class="card-foto">
+        <div class="moldura-img">
+          <img src="https://i.ibb.co/1fNWYVM4/IMG-20261201-WA0017.jpg" alt="Comemoração dos 8 anos do Diego" loading="lazy" />
+        </div>
+        <div class="legenda-foto">
+          <span class="tag-momento">🎂 8 Anos de Vida</span>
+          <p>"Parabéns pelo seu aniversário de 8 anos, Diego! Que Papai do Céu te abençoe hoje e sempre, meu amor!"</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- Mensagem Final da Vovó Patrícia -->
+    <section class="carta-vovo">
+      <div class="icone-bolo-topo">🎂</div>
+      <h2>Uma Mensagem da Vovó Patrícia</h2>
+      <p class="texto-carta">
+        Meu netinho <strong>Diego</strong>, hoje é o seu aniversário de <strong>8 anos</strong> e eu só quero agradecer a Deus pela sua vida. 
+        A vovó ama você mais que tudo nesse mundo! Eu me dedico de corpo e alma a você, porque cuidar de você, ver você bem e feliz é a maior missão e a maior alegria do meu coração. 
+        <br><br>
+        Conte sempre comigo para tudo. Muitos anos de vida, muita saúde, paz e amor!
+      </p>
+      <div class="assinatura">Com todo o meu amor, Vovó Patrícia 💙🎈</div>
+    </section>
+
+    <footer>
+      Aniversário de 8 anos do Diego — Feito com amor para celebrar sua vida 🎉
+    </footer>
+  </main>
+
+  <script>
+    const canvas = document.getElementById('canvas-festa');
+    const ctx = canvas.getContext('2d');
+    let largura, altura;
+
+    function redimensionar() {
+      largura = canvas.width = window.innerWidth;
+      altura = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', redimensionar);
+    redimensionar();
+
+    const particulas = [];
+    const coresConfete = ['#2589ff', '#60c5ff', '#ffd500', '#ffffff', '#00e5ff', '#ff5252'];
+    const emojisFesta = ['🎂', '🍰', '🎈', '🎉', '💙', '⭐'];
+
+    class Particula {
+      constructor(x, y, tipo, explosao = false) {
+        this.x = x ?? Math.random() * largura;
+        this.y = y ?? (explosao ? altura * 0.7 : -30);
+        this.tipo = tipo;
+        this.tamanho = tipo === 'emoji' ? (20 + Math.random() * 14) : (6 + Math.random() * 7);
+        this.cor = coresConfete[Math.floor(Math.random() * coresConfete.length)];
+        this.emoji = emojisFesta[Math.floor(Math.random() * emojisFesta.length)];
+        
+        if (explosao) {
+          const angulo = -Math.PI / 2 + (Math.random() - 0.5) * 1.4;
+          const forca = 7 + Math.random() * 11;
+          this.vx = Math.cos(angulo) * forca;
+          this.vy = Math.sin(angulo) * forca;
+        } else {
+          this.vx = (Math.random() - 0.5) * 2;
+          this.vy = 1.5 + Math.random() * 2.8;
+        }
+        
+        this.gravidade = explosao ? 0.25 : 0.02;
+        this.rotacao = Math.random() * 360;
+        this.velRotacao = (Math.random() - 0.5) * 8;
+        this.explosao = explosao;
+      }
+
+      atualizar() {
+        this.x += this.vx;
+        this.y += this.vy;
+        this.vy += this.gravidade;
+        this.rotacao += this.velRotacao;
+
+        if (!this.explosao && this.y > altura + 40) {
+          this.y = -30;
+          this.x = Math.random() * largura;
+          this.vy = 1.5 + Math.random() * 2.5;
+        }
+      }
+
+      desenhar() {
+        ctx.save();
+        ctx.translate(this.x, this.y);
+        ctx.rotate((this.rotacao * Math.PI) / 180);
+
+        if (this.tipo === 'emoji') {
+          ctx.font = `${this.tamanho}px serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(this.emoji, 0, 0);
+        } else {
+          ctx.fillStyle = this.cor;
+          ctx.fillRect(-this.tamanho / 2, -this.tamanho / 2, this.tamanho, this.tamanho * 0.6);
+        }
+        ctx.restore();
+      }
+    }
+
+    for (let i = 0; i < 45; i++) {
+      const p = new Particula(Math.random() * largura, Math.random() * altura, i % 4 === 0 ? 'emoji' : 'confete');
+      particulas.push(p);
+    }
+
+    function estourarConfetes(centro = false) {
+      const origemX = centro ? largura / 2 : (Math.random() * largura * 0.6 + largura * 0.2);
+      const origemY = altura * 0.78;
+      for (let i = 0; i < 38; i++) {
+        particulas.push(new Particula(origemX, origemY, i % 3 === 0 ? 'emoji' : 'confete', true));
+      }
+      if (particulas.length > 220) {
+        particulas.splice(0, particulas.length - 220);
+      }
+    }
+
+    function animar() {
+      ctx.clearRect(0, 0, largura, altura);
+      for (let i = particulas.length - 1; i >= 0; i--) {
+        particulas[i].atualizar();
+        particulas[i].desenhar();
+        if (particulas[i].explosao && particulas[i].y > altura + 60) {
+          particulas.splice(i, 1);
+        }
+      }
+      requestAnimationFrame(animar);
+    }
+    animar();
+
+    setTimeout(() => estourarConfetes(true), 400);
+
+    const cards = document.querySelectorAll('.card-foto');
+    const observador = new IntersectionObserver((entradas) => {
+      entradas.forEach((entrada) => {
+        if (entrada.isIntersecting && !entrada.target.classList.contains('visivel')) {
+          entrada.target.classList.add('visivel');
+          estourarConfetes(false);
+        }
+      });
+    }, { threshold: 0.25 });
+
+    cards.forEach((card) => observador.observe(card));
+  </script>
+</body>
+</html>
